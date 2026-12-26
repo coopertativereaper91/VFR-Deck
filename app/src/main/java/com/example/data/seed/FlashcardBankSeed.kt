@@ -1,0 +1,162 @@
+package com.example.data.seed
+
+import com.example.data.local.FlashcardEntity
+
+object FlashcardBankSeed {
+    fun build(): List<FlashcardEntity> = listOf(
+        // Airspace & Regulations (6)
+        FlashcardEntity(
+            id = "fc_reg_1",
+            category = IfrCategory.REGULATIONS.id,
+            front = "Day VFR Required Equipment (14 CFR §91.205)",
+            back = "Tachometer · Oil pressure · Manifold pressure · Altimeter · Temp gauge · Oil temp · Fuel gauge · Landing gear position · Airspeed · Magnetic compass · ELT · Seatbelts.",
+            codeBadge = "TOMATOFLAMES",
+            memoryHook = "Check every item against your POH Kinds of Operations Equipment List too!",
+        ),
+        FlashcardEntity(
+            id = "fc_reg_2",
+            category = IfrCategory.REGULATIONS.id,
+            front = "Night VFR Extra Required Equipment (§91.205(c))",
+            back = "Fuses (spare set) · Landing light (if for hire) · Anti-collision light · Position lights (nav) · Source of electrical energy.",
+            codeBadge = "FLAPS",
+            memoryHook = "Added ON TOP of TOMATOFLAMES for night VFR operations.",
+        ),
+        FlashcardEntity(
+            id = "fc_reg_3",
+            category = IfrCategory.REGULATIONS.id,
+            front = "Mandatory Aircraft Documents on Board",
+            back = "Airworthiness certificate · Registration · Radio station license (international only) · Operating limitations (POH/AFM) · Weight & Balance.",
+            codeBadge = "ARROW",
+            memoryHook = "Registration expires every 7 years (check certificate date).",
+        ),
+        FlashcardEntity(
+            id = "fc_reg_4",
+            category = IfrCategory.REGULATIONS.id,
+            front = "Required Aircraft Inspections",
+            back = "Annual (12 mo) · VOR (30 days, IFR only) · 100-Hour (for hire/instruction) · Altimeter/Static/Transponder (24 mo) · ELT (12 mo / 1 hr use / 50% battery).",
+            codeBadge = "AVIATE",
+            memoryHook = "100-hr may be overrun by up to 10 hrs strictly to reach a maintenance facility.",
+        ),
+        FlashcardEntity(
+            id = "fc_reg_5",
+            category = IfrCategory.REGULATIONS.id,
+            front = "VFR Weather Minimums: Class E below 10,000 ft MSL",
+            back = "3 SM visibility · 500 ft below · 1,000 ft above · 2,000 ft horizontal from clouds.",
+            codeBadge = "3-152s",
+            memoryHook = "Applies to Class C, Class D, and Class E below 10,000 ft MSL.",
+            diagramType = DiagramType.ILS_GLIDESLOPE,
+        ),
+        FlashcardEntity(
+            id = "fc_reg_6",
+            category = IfrCategory.REGULATIONS.id,
+            front = "VFR Weather Minimums: Class B vs Class G (day ≤ 1,200 ft AGL)",
+            back = "Class B: 3 SM & Clear of Clouds (requires explicit ATC clearance).\nClass G (day ≤ 1,200 ft AGL): 1 SM & Clear of Clouds.",
+            codeBadge = "3 CoC / 1 CoC",
+            memoryHook = "Above 10,000 ft MSL in Class E or G: 5 SM, 1,000 below, 1,000 above, 1 SM horizontal (5-111).",
+            diagramType = DiagramType.ILS_GLIDESLOPE,
+        ),
+
+        // Systems & Aerodynamics (6)
+        FlashcardEntity(
+            id = "fc_ins_1",
+            category = IfrCategory.INSTRUMENTS.id,
+            front = "Magnetic Compass Acceleration Error (N. Hemisphere)",
+            back = "Accelerate → Compass shows turn toward NORTH.\nDecelerate → Compass shows turn toward SOUTH.",
+            codeBadge = "ANDS",
+            memoryHook = "Strongest on East/West headings; zero on North/South.",
+            diagramType = DiagramType.COMPASS_ERRORS,
+        ),
+        FlashcardEntity(
+            id = "fc_ins_2",
+            category = IfrCategory.INSTRUMENTS.id,
+            front = "Magnetic Compass Turning Error (N. Hemisphere)",
+            back = "Undershoot NORTH (roll out early).\nOvershoot SOUTH (roll out late).",
+            codeBadge = "UNOS",
+            memoryHook = "Rule of thumb: lead or lag by about half your latitude.",
+            diagramType = DiagramType.COMPASS_ERRORS,
+        ),
+        FlashcardEntity(
+            id = "fc_ins_3",
+            category = IfrCategory.INSTRUMENTS.id,
+            front = "Spin Recovery Sequence",
+            back = "Power → IDLE\nAilerons → NEUTRAL\nRudder → FULL OPPOSITE rotation\nElevator → BRISKLY FORWARD to break stall",
+            codeBadge = "PARE",
+            memoryHook = "As rotation stops, neutralize rudder immediately and recover gently from the dive.",
+        ),
+        FlashcardEntity(
+            id = "fc_ins_4",
+            category = IfrCategory.INSTRUMENTS.id,
+            front = "Left-Turning Tendencies in Propeller Airplanes",
+            back = "1. Torque (Newton's 3rd law)\n2. Corkscrewing slipstream\n3. Gyroscopic precession\n4. P-factor (asymmetric blade loading at high AOA)",
+            codeBadge = "4 FORCES",
+            memoryHook = "Counter all four during climbout with smooth right rudder!",
+        ),
+        FlashcardEntity(
+            id = "fc_ins_5",
+            category = IfrCategory.INSTRUMENTS.id,
+            front = "Pitot vs Static Instruments",
+            back = "Pitot ONLY: none directly (airspeed uses pitot − static).\nStatic ONLY: Altimeter & VSI.\nBoth: Airspeed Indicator.",
+            codeBadge = "PITOT/STATIC",
+            memoryHook = "If pitot + drain clog: ASI acts like an altimeter (reads high in climb).",
+            diagramType = DiagramType.PITOT_STATIC,
+        ),
+        FlashcardEntity(
+            id = "fc_ins_6",
+            category = IfrCategory.INSTRUMENTS.id,
+            front = "Airspeed Indicator Color Arcs",
+            back = "White: VSO–VFE (flap range)\nGreen: VS1–VNO (normal)\nYellow: VNO–VNE (caution — smooth air only)\nRed line: VNE (never exceed)",
+            codeBadge = "V-SPEEDS",
+            memoryHook = "VA (maneuvering speed) is NOT marked on the dial — it decreases as weight drops!",
+        ),
+
+        // Weather (6)
+        FlashcardEntity(
+            id = "fc_wx_1",
+            category = IfrCategory.WEATHER.id,
+            front = "FAA Flight Categories (Ceiling / Visibility)",
+            back = "VFR: > 3,000 ft & > 5 SM\nMVFR: 1,000–3,000 ft and/or 3–5 SM\nIFR: 500–<1,000 ft and/or 1–<3 SM\nLIFR: < 500 ft and/or < 1 SM",
+            codeBadge = "VFR/MVFR",
+            memoryHook = "Only BKN, OVC, or VV count as an official ceiling.",
+        ),
+        FlashcardEntity(
+            id = "fc_wx_2",
+            category = IfrCategory.WEATHER.id,
+            front = "Three AIRMET Types",
+            back = "Sierra: IFR & mountain obscuration\nTango: Turbulence, strong surface winds, LLWS\nZulu: Icing & freezing levels",
+            codeBadge = "S-T-Z",
+            memoryHook = "Issued every 6 hours for hazards mainly affecting light aircraft.",
+        ),
+        FlashcardEntity(
+            id = "fc_wx_3",
+            category = IfrCategory.WEATHER.id,
+            front = "Three Ingredients for a Thunderstorm",
+            back = "1. Sufficient moisture\n2. Unstable lapse rate\n3. Lifting force (front, terrain, heating)",
+            codeBadge = "3 KEYS",
+            memoryHook = "Life cycle: Cumulus (updrafts) → Mature (up + down, worst) → Dissipating (downdrafts).",
+        ),
+        FlashcardEntity(
+            id = "fc_wx_4",
+            category = IfrCategory.WEATHER.id,
+            front = "Density Altitude Triad (High, Hot, Humid)",
+            back = "High elevation + High temperature + High humidity = HIGH density altitude = WORSE engine, prop, and wing performance.",
+            codeBadge = "HIGH-HOT-HUMID",
+            memoryHook = "Remember: air is thinner, so ground roll lengthens and climb rate shrinks.",
+        ),
+        FlashcardEntity(
+            id = "fc_wx_5",
+            category = IfrCategory.WEATHER.id,
+            front = "Standard Day (ISA) Conditions",
+            back = "Sea level: 29.92 inHg (1013.2 hPa) & 15°C (59°F).\nStandard lapse rate: ~2°C (3.5°F) and ~1 inHg per 1,000 ft.",
+            codeBadge = "29.92 / 15°C",
+            memoryHook = "Pressure Altitude ≈ Field Elevation + (29.92 − Altimeter) × 1,000.",
+        ),
+        FlashcardEntity(
+            id = "fc_wx_6",
+            category = IfrCategory.WEATHER.id,
+            front = "Radiation Fog Formation Conditions",
+            back = "Clear skies + calm/light wind + high humidity overnight → ground cools rapidly to dewpoint.",
+            codeBadge = "RAD FOG",
+            memoryHook = "Watch for temperature/dewpoint spread ≤ 3°C near sunset!",
+        ),
+    )
+}

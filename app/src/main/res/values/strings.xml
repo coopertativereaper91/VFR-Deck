@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">VFR Deck</string>
+    <string name="nav_brief">Brief</string>
+    <string name="nav_tests">Tests</string>
+    <string name="nav_cards">Cards</string>
+    <string name="nav_plates">Charts</string>
+    <string name="nav_progress">Stats</string>
+    <string name="nav_offline">Offline</string>
+    <string name="offline_mode_title">Strict Offline Mode</string>
+    <string name="offline_mode_subtitle">All questions, charts, flashcards, and progress stay 100% on-device with zero network requests.</string>
+    <string name="hero_kicker">PRIVATE PILOT GROUND SCHOOL</string>
+    <string name="hero_title">Clear Skies Ahead</string>
+    <string name="hero_subtitle">Offline FAA Private Pilot test prep, VFR charts, SM-2 flashcards, and flight deck trainers.</string>
+</resources>

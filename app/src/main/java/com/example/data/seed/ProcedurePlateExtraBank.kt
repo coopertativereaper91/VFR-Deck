@@ -1,0 +1,78 @@
+package com.example.data.seed
+
+object ProcedurePlateExtraBank {
+    val extraPlates: List<ProcedurePlate> = listOf(
+        ProcedurePlate(
+            id = "vfr_right_of_way",
+            title = "Right-of-Way Rules (§91.113)",
+            airportCode = "91.113",
+            airportName = "Priority Hierarchy & Convergence",
+            kind = PlateKind.ILS_APPROACH,
+            summary = "Visual pyramid of aircraft right-of-way priority plus head-on, converging, overtaking, and landing rules every Private Pilot must know cold.",
+            difficulty = "Core",
+            frequencyLine = "Priority: Distress → Balloon → Glider → Airship → Tow → Powered",
+            courseLine = "Converging: Yield to RIGHT · Head-on: Both RIGHT · Overtake: Pass RIGHT",
+            minimumsLine = "Landing: Lower aircraft has right-of-way (do not abuse!)",
+            missedLine = "Always see and avoid — right-of-way never substitutes for vigilance.",
+            hotspots = listOf(
+                PlateHotspot("hs_row_1", "1", "Least Maneuverable Wins", "Balloons beat gliders, gliders beat airships, airships beat powered aircraft. Distress ALWAYS wins #1.", "14 CFR §91.113(b)-(d)", 0.50f, 0.30f),
+                PlateHotspot("hs_row_2", "2", "Same-Category Encounters", "Converging → yield to RIGHT. Head-on → BOTH turn right. Overtaking → pass well clear to the RIGHT.", "14 CFR §91.113(e)-(f)", 0.50f, 0.77f),
+            ),
+            questions = emptyList(),
+        ),
+        ProcedurePlate(
+            id = "vfr_special_use",
+            title = "Special Use Airspace (SUA)",
+            airportCode = "SUA",
+            airportName = "P · R · W · MOA · Alert · TFR · CFA",
+            kind = PlateKind.RNAV_APPROACH,
+            summary = "Decode blue vs. magenta hash-marked airspace, clearance requirements, VFR transit cautions, and unpublished Controlled Firing Areas.",
+            difficulty = "Intermediate",
+            frequencyLine = "Prohibited: NEVER · Restricted: Perm if hot · MOA: VFR legal w/ caution",
+            courseLine = "Blue hashes = P / R / W · Magenta hashes = MOA / Alert",
+            minimumsLine = "CFAs are NOT printed on sectionals — spotters halt firing!",
+            missedLine = "Check TFRs and active NOTAMs before every single flight.",
+            hotspots = listOf(
+                PlateHotspot("hs_sua_1", "1", "Prohibited & Restricted", "Prohibited (P) forbids flight anytime. Restricted (R) needs controlling agency clearance when active ('hot').", "Check frequencies in sectional margin!", 0.50f, 0.26f),
+                PlateHotspot("hs_sua_2", "2", "MOA & Alert Areas", "MOAs host high-speed military training; Alert Areas mark heavy student activity. VFR transit legal — keep eyes out!", "Call FSS or ATC to check MOA status.", 0.50f, 0.62f),
+            ),
+            questions = emptyList(),
+        ),
+        ProcedurePlate(
+            id = "vfr_wx_minimums",
+            title = "VFR Weather Minimums Matrix",
+            airportCode = "91.155",
+            airportName = "Cloud Clearances & Visibility Grid",
+            kind = PlateKind.STAR,
+            summary = "Complete side-by-side 14 CFR §91.155 visibility and cloud-clearance matrix across Class A–G (day vs. night, below vs. above 10,000 ft MSL) plus SVFR.",
+            difficulty = "Core",
+            frequencyLine = "B: 3 CoC · C/D/E<10k: 3-152s · E/G≥10k: 5-111",
+            courseLine = "G Day ≤1,200' AGL: 1 SM CoC · G Night ≤1,200' AGL: 3-152s",
+            minimumsLine = "Day SVFR: 1 SM CoC w/ ATC · Night SVFR: Instrument Rating req",
+            missedLine = "Apply personal minimums comfortably above legal FAA minimums.",
+            hotspots = listOf(
+                PlateHotspot("hs_wx_1", "1", "Controlled Airspace (C/D/E)", "Below 10,000' MSL uses 3-152s (3 SM, 500↓, 1,000↑, 2,000↔). At/above 10,000' MSL steps up to 5-111.", "Memorize 3-152s & 5-111 cold!", 0.50f, 0.45f),
+                PlateHotspot("hs_wx_2", "2", "Uncontrolled Class G", "Day ≤1,200' AGL is 1 SM CoC. Night ≤1,200' AGL jumps to 3-152s (except in traffic pattern within ½ NM).", "Never push marginal scud-running.", 0.50f, 0.72f),
+            ),
+            questions = emptyList(),
+        ),
+        ProcedurePlate(
+            id = "vfr_runway_markings",
+            title = "Runway Markings & Night Lighting",
+            airportCode = "AIM 2-1",
+            airportName = "Beacons · Edge Lights · PCL · Blast Pads",
+            kind = PlateKind.VOR_APPROACH,
+            summary = "Recognize blast pad chevrons, precision vs. non-precision runway markings, rotating beacon colors, taxiway/runway edge lights, and 3-5-7 PCL clicks.",
+            difficulty = "Core",
+            frequencyLine = "PCL: 3 clicks LOW · 5 MED · 7 HIGH (within 5 sec, lasts 15 min)",
+            courseLine = "Beacon: W+G Civil · W+W+G Military · W+Y Water",
+            minimumsLine = "Taxiway = BLUE · Runway = WHITE (Amber final 2,000')",
+            missedLine = "Yellow chevrons = blast pad (NO taxi, takeoff, or landing!)",
+            hotspots = listOf(
+                PlateHotspot("hs_rm_1", "1", "Blast Pad & Markings", "Yellow chevrons mark non-load-bearing stopways. White arrows mark displaced thresholds (takeoff/taxi ok, no landing touchdown).", "AIM 2-3-3", 0.50f, 0.32f),
+                PlateHotspot("hs_rm_2", "2", "Beacons & Night Lights", "Blue lights line taxiways; white lights line runways (yellow/amber last 2,000' on instrument runways).", "Beacon on during DAY = below VFR!", 0.50f, 0.69f),
+            ),
+            questions = emptyList(),
+        ),
+    )
+}

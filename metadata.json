@@ -1,0 +1,8 @@
+{
+  "name": "VFR Deck",
+  "description": "Offline-first VFR ground school study app with FAA-style practice tests, spaced-repetition flashcards, embedded avionics diagrams, and readiness tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
