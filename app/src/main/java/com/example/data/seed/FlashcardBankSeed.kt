@@ -9,9 +9,9 @@ object FlashcardBankSeed {
             id = "fc_reg_1",
             category = IfrCategory.REGULATIONS.id,
             front = "Day VFR Required Equipment (14 CFR §91.205)",
-            back = "Airspeed · Tachometer · Oil pressure · Manifold pressure · Altimeter · Temp gauge · Oil temp · Fuel gauge · Landing gear position · Anti-collision lights (post-1996) · Magnetic compass · ELT · Seatbelts.",
+            back = "Airspeed · Tachometer · Oil pressure · Manifold pressure (alt. engine) · Altimeter · Temp gauge (liquid-cooled) · Oil temp (air-cooled) · Fuel gauge · Landing gear pos. (retractable) · Anti-collision lights (cert. post–Mar 11, 1996) · Magnetic compass · ELT (§91.207) · Seatbelts & shoulder harnesses (front post–Jul 1978, all post–Dec 1986).",
             codeBadge = "ATOMATOFLAMES",
-            memoryHook = "Check every item against your POH Kinds of Operations Equipment List too!",
+            memoryHook = "Check every item against your POH KOEL too! (ELT is §91.207, not §91.205.)",
         ),
         FlashcardEntity(
             id = "fc_reg_2",
@@ -33,7 +33,7 @@ object FlashcardBankSeed {
             id = "fc_reg_4",
             category = IfrCategory.REGULATIONS.id,
             front = "Required Aircraft Inspections",
-            back = "Annual (12 mo) · VOR (30 days, IFR only) · 100-Hour (for hire/instruction) · Altimeter/Static/Transponder (24 mo) · ELT (12 mo / 1 hr use / 50% battery).",
+            back = "Annual (12 cal mo) · VOR (30 days, IFR only) · 100-Hour (for hire / instruction in provided aircraft) · Altimeter/Static (24 cal mo, IFR only) · Transponder (24 cal mo, req'd airspace) · ELT (12 cal mo / 1 hr use / 50% battery).",
             codeBadge = "AVIATE",
             memoryHook = "100-hr may be overrun by up to 10 hrs strictly to reach a maintenance facility.",
         ),
@@ -72,7 +72,7 @@ object FlashcardBankSeed {
             front = "Magnetic Compass Turning Error (N. Hemisphere)",
             back = "Undershoot NORTH (roll out early).\nOvershoot SOUTH (roll out late).",
             codeBadge = "UNOS",
-            memoryHook = "Rule of thumb: lead or lag by about half your latitude.",
+            memoryHook = "Rule of thumb (PHAK): lead or lag by roughly 15° + half your latitude (~30° at 30°N).",
             diagramType = DiagramType.COMPASS_ERRORS,
         ),
         FlashcardEntity(
@@ -124,7 +124,7 @@ object FlashcardBankSeed {
             front = "Three AIRMET Types",
             back = "Sierra: IFR & mountain obscuration\nTango: Turbulence, strong surface winds, LLWS\nZulu: Icing & freezing levels",
             codeBadge = "S-T-Z",
-            memoryHook = "Issued every 6 hours for hazards mainly affecting light aircraft.",
+            memoryHook = "CONUS TAC text AIRMETs retired Jan 27, 2025 (replaced by G-AIRMETs); text AIRMETs remain active in AK/HI.",
         ),
         FlashcardEntity(
             id = "fc_wx_3",

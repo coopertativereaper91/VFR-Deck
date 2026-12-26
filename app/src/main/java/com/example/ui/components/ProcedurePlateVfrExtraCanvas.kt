@@ -17,9 +17,9 @@ internal fun DrawScope.drawRightOfWayChart(p: PlatePalette, hideAnswers: Boolean
         Triple("1", "DISTRESS", "Any aircraft in emergency — always #1") to p.danger,
         Triple("2", "BALLOON", "Free balloon — least maneuverable") to p.warn,
         Triple("3", "GLIDER", "Yields to balloon; wins over powered") to p.accent,
-        Triple("4", "AIRSHIP", "Yields to glider & balloon") to p.navBlue,
-        Triple("5", "TOWING", "Aircraft towing / refueling") to p.magenta,
-        Triple("6", "POWERED", "Airplanes & helicopters (yield to all)") to p.muted,
+        Triple("4", "TOWING", "Towing / refueling other aircraft") to p.magenta,
+        Triple("5", "AIRSHIP", "Yields to towing, glider & balloon") to p.navBlue,
+        Triple("6", "POWERED", "Airplanes & helicopters (yield to all above)") to p.muted,
     )
 
     tiers.forEachIndexed { idx, (triple, col) ->
@@ -74,12 +74,12 @@ internal fun DrawScope.drawSpecialUseChart(p: PlatePalette, hideAnswers: Boolean
     val h = size.height
 
     val boxes = listOf(
-        Triple("PROHIBITED (P)", "Blue hash ticks", "No flight permitted ever") to p.navBlue,
+        Triple("PROHIBITED (P)", "Blue hash ticks", "No unauthorized flight") to p.navBlue,
         Triple("RESTRICTED (R)", "Blue hash ticks", "Hazardous ops — ATC perm if hot") to p.navBlue,
         Triple("WARNING (W)", "Blue hash ticks", "Offshore (>3 NM) hazard") to p.accent,
         Triple("MOA", "Magenta hash ticks", "VFR legal — watch for jets!") to p.magenta,
         Triple("ALERT AREA (A)", "Magenta hash ticks", "High student / training volume") to p.magenta,
-        Triple("TFR / NSA", "Red/Blue solid ring", "Check NOTAMs before every flight") to p.danger,
+        Triple("NSA / TFR", "NSA: Dashed magenta line", "TFRs: NOTAM/EFB only (not charted)") to p.danger,
     )
 
     boxes.forEachIndexed { idx, (info, col) ->
@@ -194,15 +194,16 @@ internal fun DrawScope.drawRunwayMarkingsChart(p: PlatePalette, hideAnswers: Boo
     drawChartText("AIRPORT NIGHT LIGHTING & BEACONS", w * 0.5f, ly + h * 0.04f, w * 0.026f, p.navBlue, true, Paint.Align.CENTER)
 
     val beacons = listOf(
-        Triple(Color(0xFF10B981), "W + G", if (hideAnswers) "Beacon A" else "Civilian Land"),
-        Triple(Color(0xFF38BDF8), "W + W + G", if (hideAnswers) "Beacon B" else "Military"),
-        Triple(Color(0xFFFACC15), "W + Y", if (hideAnswers) "Beacon C" else "Water"),
+        Triple(Color(0xFF10B981), "W+G", if (hideAnswers) "Beacon A" else "Civil Land"),
+        Triple(Color(0xFF38BDF8), "W+W+G", if (hideAnswers) "Beacon B" else "Military"),
+        Triple(Color(0xFFFACC15), "W+Y", if (hideAnswers) "Beacon C" else "Water"),
+        Triple(Color(0xFFA855F7), "W+G+Y", if (hideAnswers) "Beacon D" else "Heliport"),
     )
     beacons.forEachIndexed { idx, (col, code, lbl) ->
-        val cx = w * (0.21f + idx * 0.29f)
-        drawCircle(col, w * 0.032f, Offset(cx, ly + h * 0.095f))
-        drawChartText(code, cx, ly + h * 0.15f, w * 0.023f, p.ink, true, Paint.Align.CENTER)
-        drawChartText(lbl, cx, ly + h * 0.185f, w * 0.021f, p.muted, false, Paint.Align.CENTER)
+        val cx = w * (0.17f + idx * 0.22f)
+        drawCircle(col, w * 0.026f, Offset(cx, ly + h * 0.095f))
+        drawChartText(code, cx, ly + h * 0.148f, w * 0.0205f, p.ink, true, Paint.Align.CENTER)
+        drawChartText(lbl, cx, ly + h * 0.183f, w * 0.0195f, p.muted, false, Paint.Align.CENTER)
     }
 
     drawRoundRect(p.headerBg, Offset(w * 0.06f, h * 0.84f), Size(w * 0.88f, h * 0.12f), CornerRadius(12f, 12f))

@@ -162,8 +162,21 @@ private fun DensityAltitudeCard() {
                     value = oatCText,
                     onValueChange = { oatCText = it },
                     label = { Text("OAT (°C)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
+                    trailingIcon = {
+                        androidx.compose.material3.IconButton(
+                            onClick = {
+                                oatCText = if (oatCText.startsWith("-")) {
+                                    oatCText.removePrefix("-")
+                                } else {
+                                    "-$oatCText"
+                                }
+                            },
+                        ) {
+                            Text("±", style = MaterialTheme.typography.titleMedium, color = cs.primary)
+                        }
+                    },
                     modifier = Modifier.weight(1f),
                 )
                 OutlinedTextField(
@@ -249,7 +262,11 @@ private fun CrosswindCard() {
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        text = "Crosswind: ${String.format(Locale.US, "%.1f", crosswind)} kt from $side",
+                        text = if (crosswind < 0.05) {
+                            "Crosswind: 0.0 kt (aligned)"
+                        } else {
+                            "Crosswind: ${String.format(Locale.US, "%.1f", crosswind)} kt from $side"
+                        },
                         style = MonoMetricMedium,
                         color = cs.onSurface,
                     )

@@ -11,4 +11,7 @@
     <string name="hero_kicker">PRIVATE PILOT GROUND SCHOOL</string>
     <string name="hero_title">Clear Skies Ahead</string>
     <string name="hero_subtitle">Offline FAA Private Pilot test prep, VFR charts, SM-2 flashcards, and flight deck trainers.</string>
+    <string name="disclaimer_title">Educational Study Aid Only</string>
+    <string name="disclaimer_body">VFR Deck is an independent Private Pilot study aid created for educational and exam-preparation purposes only.\n\nIt is NOT affiliated with or endorsed by the FAA, and must NOT be used for flight planning, navigation, weather briefings, or operational decision-making.\n\nRegulations, airspace, and procedures can change. Always verify information against current official FAA publications (14 CFR, AIM, Chart Supplement, NOTAMs), your aircraft POH/AFM, and a certificated flight instructor (CFI).</string>
+    <string name="disclaimer_accept">I Understand</string>
 </resources>

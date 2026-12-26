@@ -74,23 +74,23 @@ object PlateInteractiveData {
         )
         "vfr_sectional_nav" -> listOf(
             PlateExploreItem("ex_s1", PlateSection.PLAN, "MEF 4² Quadrangle", "Maximum Elevation Figure = 4,200 ft MSL (highest obstacle/terrain rounded up + buffer).", "Do not confuse with IFR MEA!", NormalizedRect(0.08f, 0.18f, 0.36f, 0.38f)),
-            PlateExploreItem("ex_s2", PlateSection.PLAN, "Class D [27] Symbol", "Blue airport with dashed ring. Ceiling extends up to 2,700 ft MSL.", "Contact tower before entering the dashed blue circle.", NormalizedRect(0.42f, 0.38f, 0.72f, 0.62f)),
+            PlateExploreItem("ex_s2", PlateSection.PLAN, "Class D [27] Symbol", "Blue airport with dashed ring. Ceiling extends up to and including 2,700 ft MSL.", "Contact tower before entering the dashed blue circle.", NormalizedRect(0.42f, 0.38f, 0.72f, 0.62f)),
             PlateExploreItem("ex_s3", PlateSection.PROFILE, "VOR Compass Rose", "0° points to magnetic north; decode freq & Morse in blue box.", "1° latitude along tick lines = 60 NM.", NormalizedRect(0.10f, 0.62f, 0.44f, 0.84f)),
             PlateExploreItem("ex_s4", PlateSection.MINIMUMS, "Chart Scale & Color Key", "1:500,000 (~6.86 NM/inch). Blue = towered · Magenta = non-towered.", "Solid magenta line = 30 NM Mode C veil.", NormalizedRect(0.06f, 0.84f, 0.94f, 0.95f)),
         )
         "vfr_traffic_pattern" -> listOf(
-            PlateExploreItem("ex_p1", PlateSection.PLAN, "45° Downwind Entry", "Enter midfield downwind at 45° angle at TPA (1,000' AGL).", "Maximize see-and-avoid separation.", NormalizedRect(0.42f, 0.18f, 0.72f, 0.34f)),
-            PlateExploreItem("ex_p2", PlateSection.PLAN, "Downwind & Base Legs", "Parallel opposite runway heading ½–1 NM out; run pre-landing checklist abeam numbers.", "Keep bank ≤ 30° turning base-to-final.", NormalizedRect(0.24f, 0.34f, 0.86f, 0.56f)),
-            PlateExploreItem("ex_p3", PlateSection.PROFILE, "Runway 27 & Segmented Circle", "L-marker shows traffic direction from the air; verify wind sock!", "All turns LEFT unless right traffic is specified.", NormalizedRect(0.22f, 0.56f, 0.78f, 0.82f)),
+            PlateExploreItem("ex_p1", PlateSection.PLAN, "45° Downwind Entry", "Enter midfield downwind at 45° angle at TPA (1,000' AGL).", "Maximize see-and-avoid separation.", NormalizedRect(0.28f, 0.62f, 0.62f, 0.80f)),
+            PlateExploreItem("ex_p2", PlateSection.PLAN, "Downwind & Base Legs", "Parallel opposite runway heading ½–1 NM out; run pre-landing checklist abeam numbers.", "Keep bank ≤ 30° turning base-to-final.", NormalizedRect(0.20f, 0.34f, 0.88f, 0.66f)),
+            PlateExploreItem("ex_p3", PlateSection.PROFILE, "Runway 27 & Segmented Circle", "L-marker shows traffic direction from the air; verify wind sock!", "All turns LEFT unless right traffic is specified.", NormalizedRect(0.24f, 0.16f, 0.76f, 0.42f)),
             PlateExploreItem("ex_p4", PlateSection.MINIMUMS, "CTAF Self-Announcements", "10 NM out, 45° entry, downwind, base, final, clear of runway.", "Start AND end every call with airport name.", NormalizedRect(0.06f, 0.84f, 0.94f, 0.95f)),
         )
         "vfr_right_of_way" -> listOf(
-            PlateExploreItem("ex_rw1", PlateSection.PLAN, "Distress & Balloon Priority", "1) Distress always #1. 2) Balloon beats glider, airship, tow, and powered aircraft.", "Least maneuverable wins!", NormalizedRect(0.06f, 0.16f, 0.94f, 0.68f)),
+            PlateExploreItem("ex_rw1", PlateSection.PLAN, "Distress & Balloon Priority", "1) Distress always #1. 2) Balloon beats glider, towing/refueling, airship, and powered aircraft.", "Least maneuverable wins!", NormalizedRect(0.06f, 0.16f, 0.94f, 0.68f)),
             PlateExploreItem("ex_rw2", PlateSection.PROFILE, "Converging / Head-On / Overtake", "Converging: yield to RIGHT. Head-on: both RIGHT. Overtaking: pass on RIGHT.", "Landing: lower aircraft wins.", NormalizedRect(0.06f, 0.71f, 0.94f, 0.84f)),
             PlateExploreItem("ex_rw3", PlateSection.MINIMUMS, "See-and-Avoid Duty", "Right-of-way never excuses failing to keep a vigilant lookout.", "Never cut off another aircraft on final.", NormalizedRect(0.06f, 0.87f, 0.94f, 0.96f)),
         )
         "vfr_special_use" -> listOf(
-            PlateExploreItem("ex_su1", PlateSection.PLAN, "Blue Hash SUA (P / R / W)", "Prohibited = never enter. Restricted = clearance if active. Warning = offshore (>3 NM).", "Check sectional margin freqs!", NormalizedRect(0.06f, 0.16f, 0.94f, 0.60f)),
+            PlateExploreItem("ex_su1", PlateSection.PLAN, "Blue Hash SUA (P / R / W)", "Prohibited = no unauthorized flight. Restricted = clearance if active. Warning = offshore (>3 NM).", "Check sectional margin freqs!", NormalizedRect(0.06f, 0.16f, 0.94f, 0.60f)),
             PlateExploreItem("ex_su2", PlateSection.PROFILE, "Magenta Hash SUA (MOA / Alert)", "MOAs & Alert Areas permit VFR flight — watch for high-speed jets & students.", "Turn on landing lights for visibility.", NormalizedRect(0.06f, 0.60f, 0.94f, 0.80f)),
             PlateExploreItem("ex_su3", PlateSection.MINIMUMS, "Controlled Firing Area (CFA)", "NOT depicted on sectionals because ground spotters stop firing for aircraft.", "Always check TFR NOTAMs!", NormalizedRect(0.06f, 0.84f, 0.94f, 0.96f)),
         )
@@ -101,7 +101,7 @@ object PlateInteractiveData {
         )
         "vfr_runway_markings" -> listOf(
             PlateExploreItem("ex_rm1", PlateSection.PLAN, "Blast Pads & Thresholds", "Yellow chevrons = NO taxi/T/O/landing. White arrows = displaced threshold (T/O ok, no touchdown).", "AIM 2-3-3", NormalizedRect(0.18f, 0.17f, 0.82f, 0.53f)),
-            PlateExploreItem("ex_rm2", PlateSection.PROFILE, "Rotating Beacon Colors", "W+G Civil · W+W+G Military · W+Y Water · Day beacon = < VFR!", "Double white flash = Military.", NormalizedRect(0.06f, 0.58f, 0.94f, 0.80f)),
+            PlateExploreItem("ex_rm2", PlateSection.PROFILE, "Rotating Beacon Colors", "W+G Civil · W+W+G Military · W+Y Water · W+G+Y Heliport · Day beacon = < VFR!", "Double white flash = Military.", NormalizedRect(0.06f, 0.58f, 0.94f, 0.80f)),
             PlateExploreItem("ex_rm3", PlateSection.MINIMUMS, "Edge Lights & PCL 3-5-7", "Taxiway = BLUE · Runway = WHITE (Amber last 2,000'). PCL: 3/5/7 clicks in 5 sec.", "Lights stay on 15 min.", NormalizedRect(0.06f, 0.84f, 0.94f, 0.96f)),
         )
         else -> listOf(

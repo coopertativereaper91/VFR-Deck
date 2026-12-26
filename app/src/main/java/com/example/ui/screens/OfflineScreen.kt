@@ -23,9 +23,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.AirplanemodeActive
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -116,7 +119,14 @@ fun OfflineScreen(
 
     var confirmResetQuizzes by remember { mutableStateOf(false) }
     var confirmResetCards by remember { mutableStateOf(false) }
+    var showDisclaimer by remember { mutableStateOf(false) }
     var pendingRestore by remember { mutableStateOf<IfrBackupPayload?>(null) }
+    val appVersion = remember(context) {
+        runCatching {
+            @Suppress("DEPRECATION")
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "4.0"
+        }.getOrDefault("4.0")
+    }
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json"),
@@ -237,6 +247,33 @@ fun OfflineScreen(
             },
             dismissButton = {
                 TextButton(onClick = { confirmResetCards = false }) { Text("Cancel") }
+            },
+        )
+    }
+
+    if (showDisclaimer) {
+        AlertDialog(
+            onDismissRequest = { showDisclaimer = false },
+            icon = {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    contentDescription = stringResource(R.string.disclaimer_title),
+                    tint = cs.primary,
+                )
+            },
+            title = { Text(stringResource(R.string.disclaimer_title)) },
+            text = {
+                Text(
+                    text = stringResource(R.string.disclaimer_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = cs.onSurfaceVariant,
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showDisclaimer = false }) {
+                    Text("Close")
+                }
             },
         )
     }
@@ -665,9 +702,64 @@ fun OfflineScreen(
                 }
             }
 
+            // About & Disclaimer
+            item {
+                Card(
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = cs.surfaceContainer),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(1.dp, cs.outlineVariant, RoundedCornerShape(20.dp)),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = "About & Disclaimer",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = cs.onSurface,
+                            )
+                            Text(
+                                text = "v$appVersion",
+                                style = MonoCodeStyle.copy(fontWeight = FontWeight.SemiBold),
+                                color = cs.onSurfaceVariant,
+                            )
+                        }
+                        Text(
+                            text = "100% on-device storage · Zero tracking, ads, or network calls. All progress and personal notes stay privately on your phone.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = cs.onSurfaceVariant,
+                        )
+                        OutlinedButton(
+                            onClick = { showDisclaimer = true },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("view_disclaimer_button"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Info,
+                                contentDescription = null,
+                                tint = cs.primary,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("View Educational Disclaimer")
+                        }
+                    }
+                }
+            }
+
             item {
                 Text(
-                    text = "Content references FAA Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Airplane Flying Handbook (FAA-H-8083-3C), AIM, AC 00-6B/45H, and 14 CFR Parts 61 & 91 for ground school review. Always consult official current FAA publications for flight.",
+                    text = "References: FAA Private Pilot ACS (FAA-S-ACS-6C), PHAK (FAA-H-8083-25C), AFH (FAA-H-8083-3C), Aeronautical Chart Users' Guide, AIM, AC 00-6B/45H/90-66C, 14 CFR Parts 61 & 91, and 49 CFR Part 830. Educational study aid only — always consult current official FAA publications for flight.",
                     style = MaterialTheme.typography.bodySmall,
                     color = cs.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 4.dp),

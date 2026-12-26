@@ -69,12 +69,12 @@ object WeatherLabBank {
             prompt = "Given 16°C (61°F) temperature and 13°C (55°F) dewpoint (82% RH), what is the carburetor icing risk during descent?",
             options = listOf(
                 "None — carb ice only happens below freezing",
-                "Serious — humid air between 50°F–70°F at low power is prime carb ice territory",
+                "Serious — humid air between 50°F–70°F (and even warmer) at low power is prime carb ice territory",
                 "Minimal — only happens in heavy rain",
                 "Zero — 8 kt surface wind blows ice away",
             ),
             correctIndex = 1,
-            explanation = "Venturi cooling + fuel vaporization can drop carburetor temperature by up to 40°F! With moist 61°F air and closed/reduced throttle during descent, anticipate carb ice and apply carb heat proactively.",
+            explanation = "Venturi cooling + fuel vaporization can drop carburetor temperature by up to 60–70°F, causing icing even above 70°F in high humidity! With moist 61°F air and reduced throttle during descent, anticipate carb ice and apply carb heat proactively.",
             referenceTag = "PHAK Ch. 7",
             ruleBadge = "CARB ICE",
         ),
@@ -115,7 +115,7 @@ object WeatherLabBank {
             ),
             correctIndex = 1,
             explanation = "VCTS = thunderstorms in vicinity (5–10 SM); CB = cumulonimbus (turbulence, lightning, hail, microbursts); +TSRA = heavy thunderstorm and rain with 38 kt gusts. Stay on the ground!",
-            referenceTag = "AIM 7-1-29",
+            referenceTag = "AIM 7-1-27",
             ruleBadge = "CB / TSRA",
         ),
         WeatherScenario(

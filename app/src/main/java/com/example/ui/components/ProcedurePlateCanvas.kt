@@ -147,8 +147,8 @@ fun CleanProcedurePlateView(
             drawChartHeader(plate, palette)
             when (plate.id) {
                 "vfr_airspace_cake" -> drawAirspaceCakeChart(palette, hideAnswers = hideQuizAnswers)
-                "vfr_sectional_nav" -> drawSectionalSnippetChart(palette)
-                "vfr_traffic_pattern" -> drawTrafficPatternChart(palette)
+                "vfr_sectional_nav" -> drawSectionalSnippetChart(palette, hideAnswers = hideQuizAnswers)
+                "vfr_traffic_pattern" -> drawTrafficPatternChart(palette, hideAnswers = hideQuizAnswers)
                 "vfr_airport_signs" -> drawAirportSignsChart(palette, hideAnswers = hideQuizAnswers)
                 "vfr_light_guns" -> drawLightGunChart(palette, hideAnswers = hideQuizAnswers)
                 "vfr_right_of_way" -> drawRightOfWayChart(palette, hideAnswers = hideQuizAnswers)
@@ -237,20 +237,20 @@ private fun DrawScope.drawAirspaceCakeChart(p: PlatePalette, hideAnswers: Boolea
     drawRect(p.navBlue, Offset(w * 0.32f, h * 0.29f), Size(bTopW, h * 0.09f), style = Stroke(2.5f))
     drawRect(p.navBlue, Offset(w * 0.38f, h * 0.38f), Size(w * 0.24f, h * 0.09f), style = Stroke(2.5f))
     drawRect(p.navBlue, Offset(w * 0.44f, h * 0.47f), Size(w * 0.12f, h * 0.11f), style = Stroke(2.5f))
-    drawChartText("CLASS B · 10,000'", w * 0.5f, h * 0.345f, w * 0.032f, p.navBlue, true, Paint.Align.CENTER)
-    drawChartText(if (hideAnswers) "Entry: ?" else "EXPLICIT CLEARANCE", w * 0.5f, h * 0.435f, w * 0.023f, p.ink, true, Paint.Align.CENTER)
-    drawChartText(if (hideAnswers) "Wx: ?" else "3 SM CoC", w * 0.5f, h * 0.535f, w * 0.023f, p.ink, true, Paint.Align.CENTER)
+    drawChartText("CLASS B · 10,000' TYP", w * 0.5f, h * 0.345f, w * 0.0245f, p.navBlue, true, Paint.Align.CENTER)
+    drawChartText(if (hideAnswers) "Entry: ?" else "EXPLICIT CLEARANCE", w * 0.5f, h * 0.435f, w * 0.022f, p.ink, true, Paint.Align.CENTER)
+    drawChartText(if (hideAnswers) "Wx: ?" else "3 SM CoC", w * 0.5f, h * 0.535f, w * 0.022f, p.ink, true, Paint.Align.CENTER)
 
     // Class C/D boxes
     drawRoundRect(p.magenta.copy(alpha = 0.18f), Offset(w * 0.08f, h * 0.60f), Size(w * 0.38f, h * 0.16f), CornerRadius(10f, 10f))
     drawRoundRect(p.magenta, Offset(w * 0.08f, h * 0.60f), Size(w * 0.38f, h * 0.16f), CornerRadius(10f, 10f), style = Stroke(2.5f))
-    drawChartText("CLASS C · 4,000' AGL", w * 0.27f, h * 0.655f, w * 0.03f, p.magenta, true, Paint.Align.CENTER)
-    drawChartText(if (hideAnswers) "Comms / Equip: ?" else "2-Way Comms + Mode C", w * 0.27f, h * 0.695f, w * 0.025f, p.ink, false, Paint.Align.CENTER)
-    drawChartText(if (hideAnswers) "Wx: ?" else "ADS-B Out · 3-152s", w * 0.27f, h * 0.73f, w * 0.024f, p.muted, false, Paint.Align.CENTER)
+    drawChartText("CLASS C · 4,000' AGL TYP", w * 0.27f, h * 0.655f, w * 0.0235f, p.magenta, true, Paint.Align.CENTER)
+    drawChartText(if (hideAnswers) "Comms / Equip: ?" else "2-Way Comms + Mode C", w * 0.27f, h * 0.695f, w * 0.024f, p.ink, false, Paint.Align.CENTER)
+    drawChartText(if (hideAnswers) "Wx: ?" else "ADS-B Out · 3-152s", w * 0.27f, h * 0.73f, w * 0.023f, p.muted, false, Paint.Align.CENTER)
 
     drawRoundRect(p.navBlue.copy(alpha = 0.14f), Offset(w * 0.54f, h * 0.60f), Size(w * 0.38f, h * 0.16f), CornerRadius(10f, 10f))
     drawRoundRect(p.navBlue, Offset(w * 0.54f, h * 0.60f), Size(w * 0.38f, h * 0.16f), CornerRadius(10f, 10f), style = Stroke(2.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f))))
-    drawChartText("CLASS D · 2,500' AGL", w * 0.73f, h * 0.655f, w * 0.03f, p.navBlue, true, Paint.Align.CENTER)
+    drawChartText("CLASS D · 2,500' AGL TYP", w * 0.73f, h * 0.655f, w * 0.0235f, p.navBlue, true, Paint.Align.CENTER)
     drawChartText(if (hideAnswers) "Comms / Equip: ?" else "2-Way Comms w/ Tower", w * 0.73f, h * 0.695f, w * 0.025f, p.ink, false, Paint.Align.CENTER)
     drawChartText(if (hideAnswers) "Transponder: ?" else "No Transponder Req*", w * 0.73f, h * 0.73f, w * 0.024f, p.muted, false, Paint.Align.CENTER)
 
@@ -271,7 +271,7 @@ private fun DrawScope.drawAirspaceCakeChart(p: PlatePalette, hideAnswers: Boolea
     }
 }
 
-private fun DrawScope.drawSectionalSnippetChart(p: PlatePalette) {
+private fun DrawScope.drawSectionalSnippetChart(p: PlatePalette, hideAnswers: Boolean = false) {
     val w = size.width
     val h = size.height
 
@@ -284,7 +284,7 @@ private fun DrawScope.drawSectionalSnippetChart(p: PlatePalette) {
     // MEF Quadrangle Number
     drawRoundRect(p.navBlue.copy(alpha = 0.08f), Offset(w * 0.08f, h * 0.18f), Size(w * 0.28f, h * 0.20f), CornerRadius(10f, 10f))
     drawChartText("4²", w * 0.22f, h * 0.305f, w * 0.11f, p.navBlue, true, Paint.Align.CENTER)
-    drawChartText("MEF 4,200' MSL", w * 0.22f, h * 0.355f, w * 0.026f, p.muted, true, Paint.Align.CENTER)
+    drawChartText(if (hideAnswers) "VALUE: ?" else "MEF 4,200' MSL", w * 0.22f, h * 0.355f, w * 0.026f, p.muted, true, Paint.Align.CENTER)
 
     // Class D airport dashed ring
     val dc = Offset(w * 0.57f, h * 0.50f)
@@ -294,12 +294,12 @@ private fun DrawScope.drawSectionalSnippetChart(p: PlatePalette) {
     drawCircle(p.navBlue, w * 0.045f, dc)
     drawLine(p.paper, Offset(dc.x - w * 0.028f, dc.y + w * 0.01f), Offset(dc.x + w * 0.028f, dc.y - w * 0.01f), strokeWidth = 5f)
     drawChartText("[27]", dc.x + dr * 0.58f, dc.y - dr * 0.55f, w * 0.036f, p.navBlue, true, Paint.Align.CENTER)
-    drawChartText("CLASS D · TOWER", dc.x, dc.y + dr + w * 0.042f, w * 0.028f, p.navBlue, true, Paint.Align.CENTER)
+    drawChartText(if (hideAnswers) "AIRSPACE: ?" else "CLASS D · TOWER", dc.x, dc.y + dr + w * 0.042f, w * 0.028f, p.navBlue, true, Paint.Align.CENTER)
 
     // Magenta non-towered field
     val mc = Offset(w * 0.80f, h * 0.27f)
     drawCircle(p.magenta, w * 0.035f, mc, style = Stroke(4f))
-    drawChartText("CTAF 122.8", mc.x, mc.y + w * 0.072f, w * 0.026f, p.magenta, true, Paint.Align.CENTER)
+    drawChartText(if (hideAnswers) "FIELD: ?" else "CTAF 122.8", mc.x, mc.y + w * 0.072f, w * 0.026f, p.magenta, true, Paint.Align.CENTER)
 
     // VOR Compass Rose
     val vc = Offset(w * 0.27f, h * 0.72f)
@@ -307,11 +307,16 @@ private fun DrawScope.drawSectionalSnippetChart(p: PlatePalette) {
     drawCircle(p.navBlue.copy(alpha = 0.06f), vr, vc)
     drawCircle(p.navBlue, vr, vc, style = Stroke(2.5f))
     drawLine(p.navBlue, Offset(vc.x, vc.y - vr), Offset(vc.x, vc.y - vr + 16f), strokeWidth = 3f)
-    drawChartText("N 0° MAG", vc.x, vc.y - vr - 8f, w * 0.025f, p.navBlue, true, Paint.Align.CENTER)
+    drawChartText(if (hideAnswers) "NORTH: ?" else "N 0° MAG", vc.x, vc.y - vr - 8f, w * 0.025f, p.navBlue, true, Paint.Align.CENTER)
     drawChartText("VOR 114.0", vc.x, vc.y + 8f, w * 0.026f, p.ink, true, Paint.Align.CENTER)
 
     // Footer legend
     drawRoundRect(p.headerBg, Offset(w * 0.06f, h * 0.84f), Size(w * 0.88f, h * 0.12f), CornerRadius(12f, 12f))
-    drawChartText("SECTIONAL SCALE 1:500,000 (~6.86 NM/IN)", w * 0.5f, h * 0.88f, w * 0.027f, p.ink, true, Paint.Align.CENTER)
-    drawChartText("Blue = Towered  ·  Magenta = Non-Towered  ·  1° Lat = 60 NM", w * 0.5f, h * 0.92f, w * 0.025f, p.muted, false, Paint.Align.CENTER)
+    if (hideAnswers) {
+        drawChartText("T/F QUIZ MODE · LEGEND HIDDEN", w * 0.5f, h * 0.885f, w * 0.028f, p.warn, true, Paint.Align.CENTER)
+        drawChartText("Finish quiz or switch to Explore to reveal chart labels.", w * 0.5f, h * 0.923f, w * 0.024f, p.muted, false, Paint.Align.CENTER)
+    } else {
+        drawChartText("SECTIONAL SCALE 1:500,000 (~6.86 NM/IN)", w * 0.5f, h * 0.88f, w * 0.027f, p.ink, true, Paint.Align.CENTER)
+        drawChartText("Blue = Towered  ·  Magenta = Non-Towered  ·  1° Lat = 60 NM", w * 0.5f, h * 0.92f, w * 0.025f, p.muted, false, Paint.Align.CENTER)
+    }
 }

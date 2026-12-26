@@ -127,23 +127,23 @@ private fun HoldingEntryDiagram() {
         val h = size.height
         val left = w * 0.10f
         val right = w * 0.64f
-        val dwY = h * 0.28f
-        val rwyY = h * 0.72f
+        val rwyY = h * 0.30f
+        val dwY = h * 0.70f
 
-        // Pattern box
+        // Pattern box (Left Traffic RWY 27: counter-clockwise)
         drawRoundRect(
             color = PfdCyan,
-            topLeft = Offset(left, dwY),
-            size = Size(right - left, rwyY - dwY),
+            topLeft = Offset(left, rwyY),
+            size = Size(right - left, dwY - rwyY),
             cornerRadius = CornerRadius(14f, 14f),
             style = Stroke(width = 4f),
         )
         // Runway strip
         drawRect(Color.White.copy(alpha = 0.85f), Offset(w * 0.22f, rwyY - 9f), Size(w * 0.30f, 18f))
-        // 45° entry line
+        // 45° entry line from lower-left joining Eastbound downwind
         drawLine(
             color = IfrEmerald,
-            start = Offset(w * 0.54f, h * 0.08f),
+            start = Offset(w * 0.20f, h * 0.90f),
             end = Offset(w * 0.37f, dwY),
             strokeWidth = 5f,
         )
@@ -151,15 +151,15 @@ private fun HoldingEntryDiagram() {
 
         val p = android.graphics.Paint()
         p.configureLabel(greenInt, 21f, android.graphics.Paint.Align.LEFT)
-        drawContext.canvas.nativeCanvas.drawText("45° ENTRY", w * 0.56f, h * 0.16f, p)
+        drawContext.canvas.nativeCanvas.drawText("45° ENTRY", w * 0.24f, h * 0.94f, p)
         p.configureLabel(cyanInt, 22f, android.graphics.Paint.Align.CENTER)
-        drawContext.canvas.nativeCanvas.drawText("DOWNWIND", (left + right) / 2f, dwY - 10f, p)
+        drawContext.canvas.nativeCanvas.drawText("DOWNWIND →", (left + right) / 2f, dwY - 12f, p)
         p.configureLabel(amberInt, 20f, android.graphics.Paint.Align.LEFT)
         drawContext.canvas.nativeCanvas.drawText("LEFT TRAFFIC", w * 0.69f, h * 0.45f, p)
         p.configureLabel(textCol, 19f, android.graphics.Paint.Align.LEFT)
         drawContext.canvas.nativeCanvas.drawText("TPA 1,000' AGL", w * 0.69f, h * 0.61f, p)
         p.configureLabel(textCol, 20f, android.graphics.Paint.Align.CENTER)
-        drawContext.canvas.nativeCanvas.drawText("← RWY 27 →", w * 0.37f, rwyY + 28f, p)
+        drawContext.canvas.nativeCanvas.drawText("← RWY 27", w * 0.37f, rwyY - 18f, p)
     }
 }
 

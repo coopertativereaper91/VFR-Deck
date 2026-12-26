@@ -67,9 +67,9 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 private enum class PatternEntryType(val label: String, val tip: String) {
-    FORTY_FIVE_DW("45° Downwind", "Standard AC 90-66C arrival directly on the pattern side — join midfield downwind at TPA."),
-    CROSSWIND_MID("Overfly +500' → 45°", "Arriving from the opposite side: cross midfield ≥500 ft above TPA, descend outside downwind, loop back on the 45°."),
-    TEARDROP_DW("Teardrop to 45°", "Extend 1–2 miles past the departure end outside the pattern, descend to TPA, turn back to join the 45° downwind entry."),
+    FORTY_FIVE_DW("45° Downwind", "Pattern side arrival — join midfield downwind on a 45° angle at published TPA."),
+    OVERFLY_TEARDROP("Overfly +500' → Teardrop / 45°", "Opposite side: cross midfield ≥500 ft above TPA, descend outside the pattern ~2 NM out, and turn back onto the 45° downwind entry."),
+    EXTENDED_REJOIN("Offset & Join 45° Downwind", "Near the approach or departure end: maneuver well clear of final/departure traffic to establish the standard 45° midfield downwind entry at TPA."),
 }
 
 private fun normAngle(deg: Float): Float = ((deg % 360f) + 360f) % 360f
@@ -82,9 +82,9 @@ private fun computePatternEntry(runwayHeading: Float, arrivalBearing: Float, rig
         normAngle(runwayHeading - arrivalBearing)
     }
     return when {
-        sideAngle in 20f..160f -> PatternEntryType.FORTY_FIVE_DW
-        sideAngle in 160f..260f -> PatternEntryType.TEARDROP_DW
-        else -> PatternEntryType.CROSSWIND_MID
+        sideAngle in 30f..155f -> PatternEntryType.FORTY_FIVE_DW
+        sideAngle in 205f..335f -> PatternEntryType.OVERFLY_TEARDROP
+        else -> PatternEntryType.EXTENDED_REJOIN
     }
 }
 
@@ -97,7 +97,7 @@ fun HoldingTrainerScreen(
     val ext = IfrTheme.colors
 
     var runwayHeading by remember { mutableFloatStateOf(270f) }
-    var arrivalBearing by remember { mutableFloatStateOf(30f) }
+    var arrivalBearing by remember { mutableFloatStateOf(190f) }
     var rightTraffic by remember { mutableStateOf(false) }
     var selectedGuess by remember { mutableStateOf<PatternEntryType?>(null) }
     var streak by remember { mutableIntStateOf(0) }
@@ -227,6 +227,26 @@ fun HoldingTrainerScreen(
                                         end = Offset(cx, cy + r * 0.28f),
                                         strokeWidth = 3f,
                                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f)),
+                                    )
+                                    // Landing direction arrow (flying toward heading = upward before rotate)
+                                    val tipY = cy - r * 0.50f
+                                    drawLine(
+                                        color = cs.primary,
+                                        start = Offset(cx, cy - r * 0.36f),
+                                        end = Offset(cx, tipY),
+                                        strokeWidth = 4f,
+                                    )
+                                    drawLine(
+                                        color = cs.primary,
+                                        start = Offset(cx, tipY),
+                                        end = Offset(cx - r * 0.055f, tipY + r * 0.08f),
+                                        strokeWidth = 4f,
+                                    )
+                                    drawLine(
+                                        color = cs.primary,
+                                        start = Offset(cx, tipY),
+                                        end = Offset(cx + r * 0.055f, tipY + r * 0.08f),
+                                        strokeWidth = 4f,
                                     )
                                 }
 

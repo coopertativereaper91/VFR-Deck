@@ -155,7 +155,7 @@ object EmergencyScenarioBank {
                             id = "imc_s1_a",
                             text = "Keep staring out the side window trying to spot highways below.",
                             isOptimal = false,
-                            feedback = "Chasing ground glimpses in zero visibility causes graveyard spirals and spatial disorientation within ~178 seconds!",
+                            feedback = "Chasing ground glimpses in zero visibility triggers spatial disorientation rapidly — a classic study found an average of ~178 seconds until loss of control!",
                             citation = "PHAK Ch. 17",
                         ),
                         ScenarioOption(

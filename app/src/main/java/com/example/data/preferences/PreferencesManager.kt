@@ -51,6 +51,11 @@ class PreferencesManager(private val context: Context) {
         val DEFAULT_EXAM_LENGTH = intPreferencesKey("default_exam_length")
         val DAILY_GOAL_QUESTIONS = intPreferencesKey("daily_goal_questions")
         val CHECKED_ACS_IDS = stringSetPreferencesKey("checked_acs_ids")
+        val DISCLAIMER_ACCEPTED = booleanPreferencesKey("disclaimer_accepted")
+    }
+
+    val disclaimerAcceptedFlow: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[Keys.DISCLAIMER_ACCEPTED] ?: false
     }
 
     val preferencesFlow: Flow<UserPreferences> = context.dataStore.data.map { prefs ->
@@ -110,6 +115,10 @@ class PreferencesManager(private val context: Context) {
 
     suspend fun resetAcsChecklist() {
         context.dataStore.edit { it[Keys.CHECKED_ACS_IDS] = emptySet() }
+    }
+
+    suspend fun setDisclaimerAccepted(accepted: Boolean) {
+        context.dataStore.edit { it[Keys.DISCLAIMER_ACCEPTED] = accepted }
     }
 
     suspend fun restorePreferences(userPrefs: UserPreferences) {

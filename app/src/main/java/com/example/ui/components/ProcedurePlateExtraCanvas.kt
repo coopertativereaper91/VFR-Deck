@@ -13,29 +13,29 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-internal fun DrawScope.drawTrafficPatternChart(p: PlatePalette) {
+internal fun DrawScope.drawTrafficPatternChart(p: PlatePalette, hideAnswers: Boolean = false) {
     val w = size.width
     val h = size.height
 
-    // 45° entry arrow top
-    val entryStart = Offset(w * 0.68f, h * 0.19f)
-    val entryEnd = Offset(w * 0.52f, h * 0.37f)
-    drawLine(p.accent, entryStart, entryEnd, strokeWidth = 6f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f)))
-    drawCircle(p.accent, 8f, entryEnd)
-    drawChartText("45° MIDFIELD ENTRY", w * 0.70f, h * 0.22f, w * 0.026f, p.accent, true, Paint.Align.CENTER)
-
-    // Pattern rectangle (Left Traffic RWY 27)
+    // Pattern rectangle (Left Traffic RWY 27: downwind south/below runway, turns counter-clockwise)
     val rectLeft = w * 0.24f
     val rectRight = w * 0.78f
-    val dwY = h * 0.37f
-    val rwyY = h * 0.64f
+    val rwyY = h * 0.34f
+    val dwY = h * 0.62f
     drawRoundRect(
         color = p.navBlue,
-        topLeft = Offset(rectLeft, dwY),
-        size = Size(rectRight - rectLeft, rwyY - dwY),
+        topLeft = Offset(rectLeft, rwyY),
+        size = Size(rectRight - rectLeft, dwY - rwyY),
         cornerRadius = CornerRadius(24f, 24f),
         style = Stroke(width = 4.5f),
     )
+
+    // 45° entry arrow joining Eastbound downwind from lower-left (pattern side)
+    val entryStart = Offset(w * 0.34f, h * 0.76f)
+    val entryEnd = Offset(w * 0.51f, dwY)
+    drawLine(p.accent, entryStart, entryEnd, strokeWidth = 6f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f)))
+    drawCircle(p.accent, 8f, entryEnd)
+    drawChartText(if (hideAnswers) "ENTRY: ?" else "45° MIDFIELD ENTRY", w * 0.44f, h * 0.79f, w * 0.025f, p.accent, true, Paint.Align.CENTER)
 
     // Runway 27 strip
     drawRect(p.ink.copy(alpha = 0.85f), Offset(w * 0.32f, rwyY - h * 0.028f), Size(w * 0.36f, h * 0.056f))
@@ -43,22 +43,35 @@ internal fun DrawScope.drawTrafficPatternChart(p: PlatePalette) {
     drawChartText("27", w * 0.635f, rwyY + w * 0.014f, w * 0.036f, p.paper, true, Paint.Align.CENTER)
     drawChartText("09", w * 0.365f, rwyY + w * 0.014f, w * 0.036f, p.paper, true, Paint.Align.CENTER)
 
-    // Leg Labels
-    drawChartText("DOWNWIND (EAST)", w * 0.51f, dwY - 12f, w * 0.029f, p.navBlue, true, Paint.Align.CENTER)
-    drawChartText("BASE", w * 0.85f, (dwY + rwyY) / 2f, w * 0.027f, p.navBlue, true, Paint.Align.CENTER)
-    drawChartText("CROSSWIND", w * 0.14f, (dwY + rwyY) / 2f, w * 0.025f, p.navBlue, true, Paint.Align.CENTER)
-    drawChartText("FINAL ←", w * 0.72f, rwyY + h * 0.065f, w * 0.027f, p.warn, true, Paint.Align.CENTER)
-    drawChartText("← UPWIND", w * 0.28f, rwyY + h * 0.065f, w * 0.027f, p.accent, true, Paint.Align.CENTER)
+    // Leg Labels (counter-clockwise = LEFT turns)
+    if (hideAnswers) {
+        drawChartText("LEG A", w * 0.28f, rwyY - h * 0.048f, w * 0.024f, p.muted, true, Paint.Align.CENTER)
+        drawChartText("LEG B", w * 0.73f, rwyY - h * 0.048f, w * 0.024f, p.muted, true, Paint.Align.CENTER)
+        drawChartText("LEG C", w * 0.13f, (rwyY + dwY) / 2f, w * 0.023f, p.muted, true, Paint.Align.CENTER)
+        drawChartText("LEG D", w * 0.86f, (rwyY + dwY) / 2f, w * 0.024f, p.muted, true, Paint.Align.CENTER)
+        drawChartText("LEG E", w * 0.56f, dwY + h * 0.046f, w * 0.025f, p.muted, true, Paint.Align.CENTER)
+    } else {
+        drawChartText("← DEPARTURE", w * 0.28f, rwyY - h * 0.048f, w * 0.025f, p.accent, true, Paint.Align.CENTER)
+        drawChartText("FINAL ←", w * 0.73f, rwyY - h * 0.048f, w * 0.026f, p.warn, true, Paint.Align.CENTER)
+        drawChartText("↓ CROSSWIND", w * 0.13f, (rwyY + dwY) / 2f, w * 0.023f, p.navBlue, true, Paint.Align.CENTER)
+        drawChartText("BASE ↑", w * 0.86f, (rwyY + dwY) / 2f, w * 0.025f, p.navBlue, true, Paint.Align.CENTER)
+        drawChartText("DOWNWIND (EAST) →", w * 0.56f, dwY + h * 0.046f, w * 0.027f, p.navBlue, true, Paint.Align.CENTER)
+    }
 
-    // Segmented circle + L-marker
-    val sc = Offset(w * 0.50f, h * 0.76f)
-    drawCircle(p.warn, w * 0.05f, sc, style = Stroke(3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))))
-    drawChartText("L-TRAFFIC", sc.x, sc.y + w * 0.012f, w * 0.021f, p.warn, true, Paint.Align.CENTER)
+    // Segmented circle + L-marker cleanly above runway
+    val sc = Offset(w * 0.50f, h * 0.20f)
+    drawCircle(p.warn, w * 0.046f, sc, style = Stroke(3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))))
+    drawChartText(if (hideAnswers) "?" else "L-TRAFFIC", sc.x, sc.y + w * 0.010f, w * 0.019f, p.warn, true, Paint.Align.CENTER)
 
     // CTAF Rule Footer
     drawRoundRect(p.headerBg, Offset(w * 0.06f, h * 0.84f), Size(w * 0.88f, h * 0.12f), CornerRadius(12f, 12f))
-    drawChartText("TPA 1,000' AGL · LEFT TURNS STANDARD", w * 0.5f, h * 0.885f, w * 0.028f, p.ink, true, Paint.Align.CENTER)
-    drawChartText("CTAF: 10 NM · 45° · Downwind · Base · Final · Clear", w * 0.5f, h * 0.923f, w * 0.025f, p.muted, false, Paint.Align.CENTER)
+    if (hideAnswers) {
+        drawChartText("T/F QUIZ MODE · PATTERN RULES HIDDEN", w * 0.5f, h * 0.885f, w * 0.027f, p.warn, true, Paint.Align.CENTER)
+        drawChartText("Finish quiz or switch to Explore to reveal labels.", w * 0.5f, h * 0.923f, w * 0.024f, p.muted, false, Paint.Align.CENTER)
+    } else {
+        drawChartText("TPA 1,000' AGL · LEFT TURNS STANDARD", w * 0.5f, h * 0.885f, w * 0.028f, p.ink, true, Paint.Align.CENTER)
+        drawChartText("CTAF: 10 NM · 45° · Downwind · Base · Final · Clear", w * 0.5f, h * 0.923f, w * 0.025f, p.muted, false, Paint.Align.CENTER)
+    }
 }
 
 internal fun DrawScope.drawAirportSignsChart(p: PlatePalette, hideAnswers: Boolean = false) {

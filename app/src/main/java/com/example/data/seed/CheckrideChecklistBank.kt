@@ -47,7 +47,7 @@ object CheckrideChecklistBank {
             area = "I · Preflight Prep",
             acsRef = "PA.I.C",
             title = "Weather products & go/no-go",
-            detail = "METAR/TAF, Prog charts, AIRMET S-T-Z, SIGMETs, PIREPs, fog, icing, thunderstorms, mountain wave.",
+            detail = "METAR/TAF, Prog charts, AIRMET S-T-Z (G-AIRMETs), SIGMETs, PIREPs, fog, icing, thunderstorms, mountain wave.",
         ),
         CheckrideChecklistItem(
             id = "acs_i_d1",
@@ -140,12 +140,12 @@ object CheckrideChecklistBank {
             id = "cs_tomato",
             tag = "DAY VFR",
             title = "ATOMATOFLAMES + FLAPS",
-            citation = "14 CFR §91.205",
+            citation = "14 CFR §91.205 / §91.207",
             lines = listOf(
-                "A-T-O-M-A-T-O: Airspeed · Tach · Oil press · Manifold press · Altimeter · Temp · Oil temp",
-                "F-L-A-M-E-S: Fuel gauge · Landing gear pos · Anti-collision* · Magnetic compass · ELT · Seatbelts",
+                "A-T-O-M-A-T-O: Airspeed · Tach · Oil press · Manifold press (alt. eng.) · Altimeter · Temp (liq.-cooled) · Oil temp (air-cooled)",
+                "F-L-A-M-E-S: Fuel gauge · Landing gear pos. (retract.) · Anti-collision* · Mag compass · ELT (§91.207) · Seatbelts**",
                 "Night add FLAPS: Fuses · Landing light (hire) · Anti-collision · Position · Source (elec)",
-                "*Day anti-collision required for aircraft certificated after Mar 11, 1996",
+                "*Day anti-collision: cert. post–Mar 11, 1996. **Shoulder harnesses: front post–Jul 18, 1978; all post–Dec 12, 1986.",
             ),
         ),
         CheatSheetEntry(
@@ -157,7 +157,8 @@ object CheckrideChecklistBank {
                 "Class B: 3 SM & Clear of Clouds (explicit clearance required)",
                 "Class C / D / E (<10,000 MSL): 3 SM · 500 below · 1,000 above · 2,000 horiz",
                 "Class E / G (≥10,000 MSL): 5 SM · 1,000 below · 1,000 above · 1 SM horiz",
-                "Class G (day ≤1,200 AGL): 1 SM & Clear of Clouds",
+                "Class G (day ≤1,200 AGL): 1 SM & Clear of Clouds; (>1,200 AGL <10k MSL): 1-152s",
+                "Class G (night ≤1,200 AGL): 3-152s (1 SM CoC within ½ NM in pattern)",
             ),
         ),
         CheatSheetEntry(

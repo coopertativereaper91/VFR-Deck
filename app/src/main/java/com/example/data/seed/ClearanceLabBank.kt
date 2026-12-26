@@ -47,14 +47,14 @@ object ClearanceLabBank {
             facility = "NorCal Approach",
             callsign = "Skyhawk 734VF",
             context = "Approaching San Francisco Class B from the south at 4,500 ft MSL, requesting coastal transit.",
-            atcTransmission = "Skyhawk 734VF, cleared into the San Francisco Class Bravo airspace via the shoreline transition. Maintain at or below 3,500, remain west of Highway 101. Altimeter 30.08.",
+            atcTransmission = "Skyhawk 734VF, cleared into the San Francisco Class Bravo airspace via the coastal route. Maintain at or below 3,500, remain west of Highway 1. Altimeter 30.08.",
             fields = listOf(
                 ClearanceField(
                     key = "CLR",
                     label = "Bravo Clearance",
                     placeholder = "e.g., cleared into Bravo",
                     expected = "Cleared into Class B",
-                    matchTokens = listOf(listOf("clear", "bravo", "classb", "b")),
+                    matchTokens = listOf(listOf("clear", "bravo", "classb")),
                     note = "NEVER enter Class B without hearing the explicit phrase 'cleared into the Class Bravo airspace'.",
                 ),
                 ClearanceField(
@@ -93,7 +93,7 @@ object ClearanceLabBank {
             facility = "Palo Alto Ground",
             callsign = "Cherokee 218PL",
             context = "On the ramp with ATIS Information Bravo, ready to taxi for VFR departure.",
-            atcTransmission = "Cherokee 218PL, Palo Alto Ground, Runway 31, taxi via Alpha, cross Runway 13-31? Negative — hold short of Runway 31 at Alpha 1. Squawk 1200.",
+            atcTransmission = "Cherokee 218PL, Palo Alto Ground, Runway 31, taxi via Alpha, hold short of Runway 31 at Alpha 1. Squawk 1200.",
             fields = listOf(
                 ClearanceField(
                     key = "RWY",
@@ -108,7 +108,7 @@ object ClearanceLabBank {
                     label = "Taxi Route",
                     placeholder = "e.g., Alpha",
                     expected = "Via Alpha",
-                    matchTokens = listOf(listOf("alpha", "a")),
+                    matchTokens = listOf(listOf("alpha")),
                     note = "Copy every taxiway letter in sequence.",
                 ),
                 ClearanceField(
@@ -146,8 +146,8 @@ object ClearanceLabBank {
                     label = "Action / Report",
                     placeholder = "e.g., ident, report 3000",
                     expected = "Ident & report 3,000 ft",
-                    matchTokens = listOf(listOf("ident"), listOf("3000", "3")),
-                    note = "Say 'Radar contact' is ATC's job; wait for it before assuming traffic advisories started.",
+                    matchTokens = listOf(listOf("ident"), listOf("3000", "3.0")),
+                    note = "Saying 'Radar contact' is ATC's job; wait for it before assuming traffic advisories started.",
                 ),
                 ClearanceField(
                     key = "ALT",
@@ -160,7 +160,7 @@ object ClearanceLabBank {
             ),
             properReadback = "Squawk 4326 and ident, altimeter 30.12, will report passing 3,000, Archer 902KT.",
             trapTip = "VFR Flight Following is workload-permitting — you remain responsible for VFR cloud clearances and see-and-avoid!",
-            reference = "AIM 4-1-18",
+            reference = "AIM 4-1-15",
         ),
         ClearanceScenario(
             id = "clr_ctaf_1",
@@ -245,7 +245,7 @@ object ClearanceLabBank {
             facility = "Fresno Approach",
             callsign = "Skyhawk 419RC",
             context = "14 miles northwest of Fresno (KFAT) at 3,500 ft MSL, ATIS Information Golf, requesting full stop landing.",
-            atcTransmission = "Skyhawk 419RC, Fresno Approach, squawk 2415 and ident. Altimeter 30.02. Remain clear of the Class Charlie? Negative — fly heading 120, vectors Runway 29R.",
+            atcTransmission = "Skyhawk 419RC, Fresno Approach, squawk 2415 and ident. Altimeter 30.02. Fly heading 120, vectors Runway 29R.",
             fields = listOf(
                 ClearanceField(
                     key = "SQK",
@@ -350,7 +350,7 @@ object ClearanceLabBank {
             ),
             properReadback = "Direct Stockton, maintain VFR at or below 4,500, contact Stockton Tower on 120.3, Dakota 324DV.",
             trapTip = "Divert EARLY while you still have plenty of fuel and VFR options—never press into lowering ceilings.",
-            reference = "AIM 4-1-18",
+            reference = "AIM 4-1-15",
         ),
         ClearanceScenario(
             id = "clr_prog_taxi",
@@ -366,7 +366,7 @@ object ClearanceLabBank {
                     label = "Taxiway Sequence",
                     placeholder = "e.g., left Charlie, right Delta",
                     expected = "Left Charlie → Right Delta",
-                    matchTokens = listOf(listOf("charlie", "c"), listOf("delta", "d")),
+                    matchTokens = listOf(listOf("charlie"), listOf("delta")),
                     note = "Don't hesitate to ask for 'progressive taxi' — it's smart airmanship!",
                 ),
                 ClearanceField(
@@ -410,7 +410,7 @@ object ClearanceLabBank {
             ),
             properReadback = "Going around, runway heading, climbing to 1,500, Cessna 905GA.",
             trapTip = "Never hesitate to go around — a go-around is always free, a botched landing is not!",
-            reference = "AIM 7-4-4",
+            reference = "AIM 7-4-6",
         ),
     )
 }

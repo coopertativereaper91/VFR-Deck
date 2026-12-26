@@ -30,10 +30,10 @@ object OralPrepBank {
                     followUpTrap = "Trap: If ATC replies 'Aircraft calling, standby,' you have NOT established two-way comms and must remain outside Class C/D!",
                 ),
                 OralQuestion(
-                    prompt = "2. Which VFR cruising altitude applies heading 085° magnetic at 5,000+ ft MSL?",
+                    prompt = "2. Which VFR cruising altitude applies assuming a magnetic course of 085° at 5,000+ ft MSL?",
                     modelAnswer = "Odd thousands + 500 ft (e.g., 5,500 or 7,500 ft MSL) for magnetic courses 000°–179° above 3,000 ft AGL.",
                     referenceTag = "14 CFR §91.159",
-                    followUpTrap = "Trap: Remember it's based on MAGNETIC COURSE (ground track), not magnetic heading corrected for wind!",
+                    followUpTrap = "Trap: It's based on MAGNETIC COURSE (ground track), not heading! If wind pushes a 085° heading onto a magnetic course west of 000° (e.g., 355°), it flips to even thousands + 500 ft.",
                 ),
                 OralQuestion(
                     prompt = "3. What fuel reserve must you plan for day vs. night VFR?",
@@ -67,6 +67,12 @@ object OralPrepBank {
                     referenceTag = "14 CFR §91.203 / §61.3",
                     followUpTrap = "Trap: Check the Registration certificate expiration date — FAA registrations expire every 7 years!",
                 ),
+                OralQuestion(
+                    prompt = "4. With 98.5 hours since the last 100-hour inspection, when is the next one due and can you go over?",
+                    modelAnswer = "1.5 hours remain. A 100-hour inspection is required when carrying passengers for hire or giving flight instruction for hire in an aircraft provided by the instructor/school. It may be exceeded by up to 10 hours solely to fly to a maintenance shop, and any overrun is deducted from the next 100-hour interval.",
+                    referenceTag = "14 CFR §91.409(b)",
+                    followUpTrap = "Trap: A checkride flight itself is not 'for hire,' but your instructor flying with you earlier in a school-provided aircraft was — and the 10-hour overflow is NOT free bonus time!",
+                ),
             ),
         ),
         OralScenario(
@@ -77,14 +83,14 @@ object OralPrepBank {
             questions = listOf(
                 OralQuestion(
                     prompt = "1. What does AIRMET Tango warn you about, and how does it differ from Sierra and Zulu?",
-                    modelAnswer = "Tango warns of moderate turbulence, strong surface winds (≥ 30 kt), and low-level wind shear. Sierra = IFR / mountain obscuration. Zulu = icing & freezing levels.",
-                    referenceTag = "AC 00-45H",
-                    followUpTrap = "Trap: Remember AIRMETs are issued for hazards mainly affecting light GA aircraft; SIGMETs are hazardous to ALL aircraft!",
+                    modelAnswer = "Tango warns of moderate turbulence, strong surface winds (≥ 30 kt), and low-level wind shear. Sierra = IFR / mountain obscuration. Zulu = icing & freezing levels. (CONUS text AIRMETs retired Jan 27, 2025 and were replaced by G-AIRMETs; text AIRMETs remain active in AK/HI.)",
+                    referenceTag = "AC 00-45H / AIM 7-1-6",
+                    followUpTrap = "Trap: Remember AIRMETs/G-AIRMETs cover hazards mainly affecting light GA aircraft; SIGMETs are hazardous to ALL aircraft!",
                 ),
                 OralQuestion(
                     prompt = "2. What three ingredients create thunderstorms, and how far do you stay from severe cells?",
                     modelAnswer = "Moisture, unstable lapse rate, and a lifting action. Stay at least 20 NM away from severe thunderstorms due to hail ejected under the anvil and microbursts.",
-                    referenceTag = "AIM 7-1-29",
+                    referenceTag = "AIM 7-1-27",
                     followUpTrap = "Trap: Never fly underneath a thunderstorm anvil or between two closely spaced red cells.",
                 ),
             ),
@@ -124,7 +130,7 @@ object OralPrepBank {
                 OralQuestion(
                     prompt = "2. How do you avoid wake turbulence behind the departing jet?",
                     modelAnswer = "Plan to rotate PRIOR to the jet's rotation point and stay ABOVE its climb path, or turn upwind early if safe/cleared. Remember vortices are strongest when the jet is heavy, clean, and slow.",
-                    referenceTag = "AIM 7-4-4",
+                    referenceTag = "AIM 7-4-6",
                     followUpTrap = "Trap: A light quartering tailwind of 3–5 kt can hold vortices right over the touchdown zone!",
                 ),
             ),

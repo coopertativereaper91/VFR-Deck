@@ -95,6 +95,12 @@ class MainViewModel(
     val selectedSessionDetail: StateFlow<SessionDetail?> = _selectedSessionDetail
     val selectedCardFilter: StateFlow<FlashcardFilter> = _selectedCardFilter
     val statusMessage: StateFlow<VerificationBanner?> = _statusMessage
+    val disclaimerAccepted: StateFlow<Boolean?> = preferencesManager.disclaimerAcceptedFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = null,
+        )
 
     private fun buildDashboard(
         raw: RawDbSnapshot,
@@ -718,6 +724,10 @@ class MainViewModel(
 
     fun clearStatusMessage() {
         _statusMessage.value = null
+    }
+
+    fun acceptDisclaimer() {
+        viewModelScope.launch { preferencesManager.setDisclaimerAccepted(true) }
     }
 
     private fun showStatus(msg: String) {

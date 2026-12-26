@@ -151,7 +151,7 @@ private fun EmergencyHubContent(
                     color = cs.onBackground,
                 )
                 Text(
-                    text = "Lost comms (91.185) · Partial panel · Icing",
+                    text = "Engine out · Inadv IMC · Lost comms (7600)",
                     style = MaterialTheme.typography.bodySmall,
                     color = cs.onSurfaceVariant,
                 )

@@ -209,7 +209,7 @@ object PlateTrueFalseBank {
         addAll(
             tfPair(
                 conceptId = "s_class_d_ring",
-                trueStatement = "A dashed blue circle with [27] indicates Class D airspace extending up to 2,700 ft MSL.",
+                trueStatement = "A dashed blue circle with [27] indicates Class D airspace extending up to and including 2,700 ft MSL.",
                 falseStatement = "A dashed blue circle with [27] indicates Class D airspace extending up to 2,700 ft AGL.",
                 explanation = "Bracketed figures inside dashed blue Class D rings are always in hundreds of feet MSL.",
                 referenceTag = "AIM 3-2-5",
@@ -248,9 +248,9 @@ object PlateTrueFalseBank {
         )
     }
 
-    private val entryRect = NormalizedRect(0.42f, 0.18f, 0.72f, 0.34f)
-    private val legsRect = NormalizedRect(0.24f, 0.34f, 0.86f, 0.56f)
-    private val rwyRect = NormalizedRect(0.22f, 0.56f, 0.78f, 0.82f)
+    private val entryRect = NormalizedRect(0.28f, 0.62f, 0.62f, 0.80f)
+    private val legsRect = NormalizedRect(0.20f, 0.34f, 0.88f, 0.66f)
+    private val rwyRect = NormalizedRect(0.24f, 0.16f, 0.76f, 0.42f)
     private val patFooterRect = NormalizedRect(0.06f, 0.84f, 0.94f, 0.95f)
 
     private val patternQuestions: List<ChartTrueFalseQuestion> = buildList {
@@ -307,9 +307,9 @@ object PlateTrueFalseBank {
         addAll(
             tfPair(
                 conceptId = "p_leg_order",
-                trueStatement = "After departing on the upwind leg, the standard pattern order is crosswind, downwind, base, then final.",
+                trueStatement = "After departing on the departure leg, the standard pattern order is crosswind, downwind, base, then final.",
                 falseStatement = "In a standard rectangular pattern, the crosswind leg turns directly onto final approach.",
-                explanation = "The five legs in order are upwind, crosswind, downwind, base, and final.",
+                explanation = "The standard pattern legs in order are departure, crosswind, downwind, base, and final (upwind is the parallel leg opposite downwind).",
                 referenceTag = "PHAK Ch. 14",
                 relatedRect = legsRect,
             ),
@@ -398,7 +398,7 @@ object PlateTrueFalseBank {
                 conceptId = "g_papi_high",
                 trueStatement = "A 4-light PAPI showing all 4 white lights means you are well above the glidepath.",
                 falseStatement = "A 4-light PAPI showing all 4 white lights means you are dangerously below the glidepath.",
-                explanation = "'White over white, high as a kite.' All red means low.",
+                explanation = "On a 4-light PAPI, all 4 white lights indicate well above glidepath; all 4 red indicate well below.",
                 referenceTag = "AIM 2-1-2",
                 relatedRect = papiRect,
             ),
@@ -408,7 +408,7 @@ object PlateTrueFalseBank {
                 conceptId = "g_papi_low",
                 trueStatement = "A 4-light PAPI showing all 4 red lights warns that you are well below the glidepath.",
                 falseStatement = "A 4-light PAPI showing all 4 red lights means you are high on the approach glidepath.",
-                explanation = "'Red over red, you're dead.' Add power and arrest the descent rate immediately.",
+                explanation = "On a 4-light PAPI, all 4 red lights indicate dangerously below glidepath. Add power and arrest the descent rate immediately.",
                 referenceTag = "AIM 2-1-2",
                 relatedRect = papiRect,
             ),
