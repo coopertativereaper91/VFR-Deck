@@ -440,7 +440,7 @@ fun BriefScreen(
                     )
                     QuickActionTile(
                         title = "ACS-6C Checklist & Cheat-Sheet",
-                        subtitle = "${state.preferences.checkedAcsIds.size}/${CheckrideChecklistBank.items.size} tasks checked · TOMATOFLAMES, O₂, Light Guns",
+                        subtitle = "${state.preferences.checkedAcsIds.size}/${CheckrideChecklistBank.items.size} tasks checked · ATOMATOFLAMES, O₂, Light Guns",
                         icon = Icons.Rounded.Checklist,
                         accentColor = ext.success,
                         onClick = onOpenCheckrideChecklist,

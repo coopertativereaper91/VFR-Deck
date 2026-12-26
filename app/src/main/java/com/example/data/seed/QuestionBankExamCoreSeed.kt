@@ -7,7 +7,7 @@ object QuestionBankExamCoreSeed {
         QuestionEntity(
             id = "reg_ex_01",
             category = IfrCategory.REGULATIONS.id,
-            prompt = "Before operating at night under VFR, what additional equipment beyond TOMATOFLAMES is required (FLAPS)?",
+            prompt = "Before operating at night under VFR, what additional equipment beyond ATOMATOFLAMES is required (FLAPS)?",
             optionA = "Fuses (spare), Landing light (for hire), Anti-collision lights, Position lights, Source of electricity",
             optionB = "Flaps indicator, Landing gear horn, Autopilot, Pitot heat, Strobe lights",
             optionC = "Fuel flow meter, Localizer receiver, Attitude indicator, Pressure gauge, Speaker",

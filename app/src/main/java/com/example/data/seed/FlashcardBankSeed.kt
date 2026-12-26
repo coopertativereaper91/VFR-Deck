@@ -9,8 +9,8 @@ object FlashcardBankSeed {
             id = "fc_reg_1",
             category = IfrCategory.REGULATIONS.id,
             front = "Day VFR Required Equipment (14 CFR §91.205)",
-            back = "Tachometer · Oil pressure · Manifold pressure · Altimeter · Temp gauge · Oil temp · Fuel gauge · Landing gear position · Airspeed · Magnetic compass · ELT · Seatbelts.",
-            codeBadge = "TOMATOFLAMES",
+            back = "Airspeed · Tachometer · Oil pressure · Manifold pressure · Altimeter · Temp gauge · Oil temp · Fuel gauge · Landing gear position · Anti-collision lights (post-1996) · Magnetic compass · ELT · Seatbelts.",
+            codeBadge = "ATOMATOFLAMES",
             memoryHook = "Check every item against your POH Kinds of Operations Equipment List too!",
         ),
         FlashcardEntity(
@@ -19,7 +19,7 @@ object FlashcardBankSeed {
             front = "Night VFR Extra Required Equipment (§91.205(c))",
             back = "Fuses (spare set) · Landing light (if for hire) · Anti-collision light · Position lights (nav) · Source of electrical energy.",
             codeBadge = "FLAPS",
-            memoryHook = "Added ON TOP of TOMATOFLAMES for night VFR operations.",
+            memoryHook = "Added ON TOP of ATOMATOFLAMES for night VFR operations.",
         ),
         FlashcardEntity(
             id = "fc_reg_3",

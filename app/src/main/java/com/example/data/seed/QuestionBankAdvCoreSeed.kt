@@ -21,7 +21,7 @@ object QuestionBankAdvCoreSeed {
         QuestionEntity(
             id = "reg_adv_02",
             category = IfrCategory.REGULATIONS.id,
-            prompt = "If an aircraft lacks an MEL (Minimum Equipment List) and an item of equipment required by 14 CFR §91.205 (TOMATOFLAMES) is inoperative, may you fly VFR day?",
+            prompt = "If an aircraft lacks an MEL (Minimum Equipment List) and an item of equipment required by 14 CFR §91.205 (ATOMATOFLAMES) is inoperative, may you fly VFR day?",
             optionA = "Yes, if you write INOP on a sticky note",
             optionB = "No, required equipment under §91.205 must be operative unless approved via ferry permit",
             optionC = "Yes, if your CFI signs your logbook",

@@ -8,8 +8,8 @@ object FlashcardBankVfrMnemonicsSeed {
         FlashcardEntity(
             id = "fc_mn_01",
             category = IfrCategory.REGULATIONS.id,
-            front = "Day VFR Required Equipment (TOMATOFLAMES / ATOMATOFLAMES)",
-            back = "Altimeter · Tachometer · Oil temp · Manifold pressure · Airspeed · Temp gauge (liquid-cooled) · Oil pressure · Fuel gauge · Landing gear position · Anti-collision lights · Magnetic compass · ELT · Seatbelts.",
+            front = "Day VFR Required Equipment (ATOMATOFLAMES)",
+            back = "Airspeed · Tachometer · Oil pressure · Manifold pressure · Altimeter · Temp gauge (liquid-cooled) · Oil temp · Fuel gauge · Landing gear position · Anti-collision lights · Magnetic compass · ELT · Seatbelts.",
             codeBadge = "91.205(b)",
             memoryHook = "A TOMATO FLAMES keeps your day VFR airplane legal.",
         ),

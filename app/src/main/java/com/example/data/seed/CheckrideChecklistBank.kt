@@ -40,7 +40,7 @@ object CheckrideChecklistBank {
             area = "I · Preflight Prep",
             acsRef = "PA.I.B",
             title = "ARROW, AVIATE & inop equipment",
-            detail = "Required docs, TOMATOFLAMES/FLAPS, §91.213(d) deferral steps, KOEL, AD compliance.",
+            detail = "Required docs, ATOMATOFLAMES/FLAPS, §91.213(d) deferral steps, KOEL, AD compliance.",
         ),
         CheckrideChecklistItem(
             id = "acs_i_c1",
@@ -139,12 +139,13 @@ object CheckrideChecklistBank {
         CheatSheetEntry(
             id = "cs_tomato",
             tag = "DAY VFR",
-            title = "TOMATOFLAMES + FLAPS",
+            title = "ATOMATOFLAMES + FLAPS",
             citation = "14 CFR §91.205",
             lines = listOf(
-                "Tach · Oil press · Manifold press · Altimeter · Temp · Oil temp",
-                "Fuel gauge · Landing gear pos · Airspeed · Magnetic compass · ELT · Seatbelts",
+                "A-T-O-M-A-T-O: Airspeed · Tach · Oil press · Manifold press · Altimeter · Temp · Oil temp",
+                "F-L-A-M-E-S: Fuel gauge · Landing gear pos · Anti-collision* · Magnetic compass · ELT · Seatbelts",
                 "Night add FLAPS: Fuses · Landing light (hire) · Anti-collision · Position · Source (elec)",
+                "*Day anti-collision required for aircraft certificated after Mar 11, 1996",
             ),
         ),
         CheatSheetEntry(
