@@ -273,7 +273,7 @@ object ProcedurePlateBank {
                     options = listOf("Hold short of Taxiway B", "You are currently on Taxiway B", "Turn right for Taxiway B", "Taxiway B closed"),
                     correctIndex = 1,
                     explanation = "Black background with yellow inscription is a Location sign ('Black square, you are there').",
-                    referenceTag = "AIM 2-3-8",
+                    referenceTag = "AIM 2-3-9",
                 ),
                 PlateQuestion(
                     id = "pq_sgn_2",

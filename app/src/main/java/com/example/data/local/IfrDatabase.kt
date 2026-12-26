@@ -19,6 +19,8 @@ import com.example.data.seed.QuestionBankExamOpsSeed
 import com.example.data.seed.QuestionBankOpsSeed
 import com.example.data.seed.QuestionBankVfrExtraCoreSeed
 import com.example.data.seed.QuestionBankVfrExtraOpsSeed
+import com.example.data.seed.QuestionBankVfrProCoreSeed
+import com.example.data.seed.QuestionBankVfrProOpsSeed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -53,7 +55,9 @@ abstract class IfrDatabase : RoomDatabase() {
                 QuestionBankExamCoreSeed.build() +
                 QuestionBankExamOpsSeed.build() +
                 QuestionBankVfrExtraCoreSeed.build() +
-                QuestionBankVfrExtraOpsSeed.build()
+                QuestionBankVfrExtraOpsSeed.build() +
+                QuestionBankVfrProCoreSeed.build() +
+                QuestionBankVfrProOpsSeed.build()
             ).map { q ->
             q.copy(acsCode = AcsCodes.forQuestion(q.id, q.acsCode))
         }

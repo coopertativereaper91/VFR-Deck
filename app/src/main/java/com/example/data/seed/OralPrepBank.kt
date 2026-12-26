@@ -84,7 +84,7 @@ object OralPrepBank {
                 OralQuestion(
                     prompt = "1. What does AIRMET Tango warn you about, and how does it differ from Sierra and Zulu?",
                     modelAnswer = "Tango warns of moderate turbulence, strong surface winds (≥ 30 kt), and low-level wind shear. Sierra = IFR / mountain obscuration. Zulu = icing & freezing levels. (CONUS text AIRMETs retired Jan 27, 2025 and were replaced by G-AIRMETs; text AIRMETs remain active in AK/HI.)",
-                    referenceTag = "AC 00-45H / AIM 7-1-6",
+                    referenceTag = "FAA-H-8083-28 / AIM 7-1-6",
                     followUpTrap = "Trap: Remember AIRMETs/G-AIRMETs cover hazards mainly affecting light GA aircraft; SIGMETs are hazardous to ALL aircraft!",
                 ),
                 OralQuestion(

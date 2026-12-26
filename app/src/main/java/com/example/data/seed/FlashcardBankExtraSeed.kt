@@ -104,7 +104,7 @@ object FlashcardBankExtraSeed {
             id = "fc_pln_2",
             category = IfrCategory.PLANNING.id,
             front = "Supplemental Oxygen Requirements (§91.211)",
-            back = "12,500–14,000 ft MSL (> 30 min): Crew only\n> 14,000 ft MSL: Crew at all times\n> 15,000 ft MSL: Provided to every occupant",
+            back = "Above 12,500–14,000 ft MSL (> 30 min): Crew only\n> 14,000 ft MSL: Crew at all times\n> 15,000 ft MSL: Provided to every occupant",
             codeBadge = "12.5 / 14 / 15",
             memoryHook = "Recommended at night above 5,000 ft MSL for sharp vision!",
         ),
@@ -114,7 +114,7 @@ object FlashcardBankExtraSeed {
             front = "Preflight Information Required (14 CFR §91.103)",
             back = "NOTAMs · Weather reports & forecasts · Known ATC delays · Runway lengths · Alternates · Fuel requirements · Takeoff & landing distances.",
             codeBadge = "NWKRAFT",
-            memoryHook = "Required before ANY flight away from the vicinity of the departure airport.",
+            memoryHook = "Weather/alternates/delays/fuel apply IFR or away from vicinity; runway lengths & TO/LDG distances (§91.103(b)) apply to ALL flights.",
         ),
         FlashcardEntity(
             id = "fc_pln_4",

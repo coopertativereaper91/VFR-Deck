@@ -349,7 +349,7 @@ object PlateTrueFalseBank {
                 trueStatement = "A black airport sign with yellow text is a Location sign showing the taxiway or runway you are on.",
                 falseStatement = "A black airport sign with yellow text indicates a mandatory hold-short instruction.",
                 explanation = "Think 'Black square — you're there.' Mandatory hold-short signs are red with white text.",
-                referenceTag = "AIM 2-3-8",
+                referenceTag = "AIM 2-3-9",
                 relatedRect = blackSignRect,
             ),
         )
@@ -419,7 +419,7 @@ object PlateTrueFalseBank {
                 trueStatement = "Yellow signs with black text and arrows are Direction signs pointing toward intersecting taxiways.",
                 falseStatement = "Yellow signs with black text mark mandatory runway hold-short points requiring ATC clearance.",
                 explanation = "Yellow/black signs provide direction and destination guidance; red/white signs are mandatory.",
-                referenceTag = "AIM 2-3-8",
+                referenceTag = "AIM 2-3-10",
                 relatedRect = signFooterRect,
             ),
         )

@@ -23,13 +23,17 @@ object AcsCodes {
         AcsAreaInfo("PA.III.A", "Communications & Light Guns"),
         AcsAreaInfo("PA.III.B", "Traffic Patterns"),
         AcsAreaInfo("PA.IV.A", "Takeoffs, Landings & Go-Arounds"),
+        AcsAreaInfo("PA.V.A", "Steep Turns"),
+        AcsAreaInfo("PA.V.B", "Ground Reference Maneuvers"),
         AcsAreaInfo("PA.VI.A", "Pilotage & Dead Reckoning"),
         AcsAreaInfo("PA.VI.B", "Navigation Systems & VOR"),
         AcsAreaInfo("PA.VI.C", "Diversion & Lost Procedures"),
         AcsAreaInfo("PA.VII.A", "Slow Flight, Stalls & Spin Awareness"),
         AcsAreaInfo("PA.VIII.A", "Basic Instrument Maneuvers"),
+        AcsAreaInfo("PA.VIII.D", "Unusual Flight Attitudes"),
         AcsAreaInfo("PA.IX.A", "Emergency Operations"),
         AcsAreaInfo("PA.XI.A", "Night Operations"),
+        AcsAreaInfo("PA.XII.A", "Postflight Procedures"),
     )
 
     private val areaTitleMap: Map<String, String> = areas.associate { it.prefix to it.areaTitle }

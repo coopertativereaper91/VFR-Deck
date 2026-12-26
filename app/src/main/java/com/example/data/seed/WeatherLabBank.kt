@@ -55,7 +55,7 @@ object WeatherLabBank {
             ),
             correctIndex = 1,
             explanation = "A 1°C temp/dewpoint spread with clear skies and calm wind is textbook radiation fog setup. Fog can form earlier than forecast, trapping a VFR pilot with no alternate.",
-            referenceTag = "AC 00-6B",
+            referenceTag = "FAA-H-8083-28",
             ruleBadge = "FOG ALERT",
         ),
         WeatherScenario(
@@ -175,7 +175,7 @@ object WeatherLabBank {
             ),
             correctIndex = 1,
             explanation = "Surface wind is only 6 kt from 140°, while at 2,000 ft AGL it rips from 230° at 45 kt! Expect abrupt airspeed gain/loss and severe turbulence climbing through 2,000 ft.",
-            referenceTag = "AC 00-45H",
+            referenceTag = "FAA-H-8083-28",
             ruleBadge = "LLWS 45KT",
         ),
         WeatherScenario(
@@ -195,7 +195,7 @@ object WeatherLabBank {
             ),
             correctIndex = 1,
             explanation = "1°C surface with 2°C/1,000 ft lapse puts the freezing level right around 500 ft AGL! Visible moisture + freezing temps = rapid structural icing, plus obscured mountain ridges.",
-            referenceTag = "AIM 7-1-22",
+            referenceTag = "AIM 7-1-19 / 7-1-20",
             ruleBadge = "ICING / OBSC",
         ),
         WeatherScenario(
@@ -215,7 +215,7 @@ object WeatherLabBank {
             ),
             correctIndex = 1,
             explanation = "Unlike radiation fog (which needs calm wind and dissipates after sunrise), advection fog thrives with wind and persists day and night as long as moist air crosses the cold surface.",
-            referenceTag = "AC 00-6B",
+            referenceTag = "FAA-H-8083-28",
             ruleBadge = "ADVECTION FG",
         ),
         WeatherScenario(
@@ -235,7 +235,7 @@ object WeatherLabBank {
             ),
             correctIndex = 1,
             explanation = "Waiting until after 2000Z yields dramatically better VFR conditions (>6 SM, SCT045) — just plan for gusty NW crosswinds and bumpy post-frontal air!",
-            referenceTag = "AC 00-6B",
+            referenceTag = "FAA-H-8083-28",
             ruleBadge = "FRONTAL PASS",
         ),
         WeatherScenario(

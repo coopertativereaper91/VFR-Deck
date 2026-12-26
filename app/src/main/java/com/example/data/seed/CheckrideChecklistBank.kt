@@ -189,7 +189,7 @@ object CheckrideChecklistBank {
             title = "Supplemental Oxygen (§91.211)",
             citation = "14 CFR §91.211",
             lines = listOf(
-                "12,500–14,000 ft MSL (> 30 min): Required flight crew",
+                "Above 12,500–14,000 ft MSL (> 30 min): Required flight crew",
                 "Above 14,000 ft MSL: Crew at ALL times",
                 "Above 15,000 ft MSL: Must be PROVIDED to every occupant",
             ),
@@ -209,7 +209,7 @@ object CheckrideChecklistBank {
             id = "cs_emg",
             tag = "EMERGENCY",
             title = "ABCDE · 4 C's · PARE · Squawks",
-            citation = "AFH Ch. 5 / 17 / 18",
+            citation = "AFH Ch. 5 / 18 · PHAK Ch. 16",
             lines = listOf(
                 "Engine out: Airspeed (VG) · Best field · Checklist · Declare · Execute",
                 "Lost VFR: Climb · Communicate · Confess · Comply",

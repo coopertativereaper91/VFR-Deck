@@ -36,7 +36,7 @@ enum class IfrCategory(
         shortTitle = "Weather",
         subtitle = "METAR/TAF, fronts, fog, thunderstorms, density alt",
         code = "WX",
-        refTag = "AC 00-45H",
+        refTag = "FAA-H-8083-28",
         versionTag = "v2026.9",
         sizeKb = 480,
     ),

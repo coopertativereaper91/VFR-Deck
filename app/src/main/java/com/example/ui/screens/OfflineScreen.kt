@@ -759,7 +759,7 @@ fun OfflineScreen(
 
             item {
                 Text(
-                    text = "References: FAA Private Pilot ACS (FAA-S-ACS-6C), PHAK (FAA-H-8083-25C), AFH (FAA-H-8083-3C), Aeronautical Chart Users' Guide, AIM, AC 00-6B/45H/90-66C, 14 CFR Parts 61 & 91, and 49 CFR Part 830. Educational study aid only — always consult current official FAA publications for flight.",
+                    text = "References: FAA Private Pilot ACS (FAA-S-ACS-6C), PHAK (FAA-H-8083-25C), AFH (FAA-H-8083-3C), Aviation Weather Handbook (FAA-H-8083-28), Aeronautical Chart Users' Guide, AIM, AC 90-66C, 14 CFR Parts 61 & 91, and 49 CFR Part 830. Educational study aid only — always consult current official FAA publications for flight.",
                     style = MaterialTheme.typography.bodySmall,
                     color = cs.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 4.dp),
